@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D233A">
+<title>2S Visit Audit 2026</title>
+<style>
+:root{
+ --bg:#FBF9F5;--card:#fff;--card2:#f4f4f5;--tx:#111111;--mu:#6b7280;--bd:#e3e0d9;
+ --ac:#0D233A;--ac2:#F59E0B;--g:#15803d;--gb:#dcfce7;--y:#b45309;--yb:#fef3c7;--r:#b91c1c;--rb:#fee2e2;--n:#4b5563;--nb:#e5e7eb;
+ --sh:0 1px 2px rgba(17,17,17,.06),0 6px 18px rgba(17,17,17,.05);
+ --rad:14px;
+}
+[data-theme=dark]{
+ --bg:#0f1216;--card:#171c22;--card2:#1f262e;--tx:#eef1f4;--mu:#9aa6b2;--bd:#2a333d;
+ --ac:#e8edf3;--ac2:#F59E0B;--g:#4ade80;--gb:#12321f;--y:#fbbf24;--yb:#3a2a08;--r:#f87171;--rb:#3b1414;--n:#9aa6b2;--nb:#232b34;
+ --sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.6;font-size:15px;overflow-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.35}
+a{color:inherit}
+.hide{display:none!important}
+/* ---------- top bar ---------- */
+header{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.hbar{max-width:1080px;margin:0 auto;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+[data-theme=dark] .logo{background:var(--ac2);color:#111}
+.brand b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:11px;color:var(--mu);font-weight:400;line-height:1.2}
+.sp{flex:1}
+.btn{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:7px 11px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--ac)}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+[data-theme=dark] .btn.p{background:var(--ac2);color:#111;border-color:var(--ac2)}
+.btn.g{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
+.btn.dz{border-style:dashed;color:var(--mu)}
+/* ---------- score bar ---------- */
+.sbar{max-width:1080px;margin:0 auto;padding:0 12px 9px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gauge{display:flex;align-items:baseline;gap:5px}
+.gauge b{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.gauge span{font-size:12px;color:var(--mu)}
+.track{flex:1;min-width:120px;height:9px;background:var(--nb);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:9px;background:var(--mu);transition:width .25s ease,background .25s}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.pill.ok{background:var(--gb);color:var(--g);border-color:var(--g)}
+.pill.half{background:var(--yb);color:var(--y);border-color:var(--y)}
+.pill.bad{background:var(--rb);color:var(--r);border-color:var(--r)}
+.pill.na{background:var(--nb);color:var(--n);border-color:var(--bd)}
+.pill.ghost{background:transparent;color:var(--mu);border-color:var(--bd)}
+/* ---------- layout ---------- */
+main{max-width:1080px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);box-shadow:var(--sh);padding:12px;margin-bottom:12px}
+.card>h2{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hint{font-size:12px;color:var(--mu);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld label{font-size:12px;color:var(--mu);font-weight:600}
+.fld input,.fld select,.fld textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:14px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--ac2);outline-offset:1px;background:var(--card)}
+/* ---------- filters ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters input[type=search]{flex:1;min-width:140px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--mu)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+[data-theme=dark] .chip.on{background:var(--ac2);border-color:var(--ac2);color:#111}
+/* ---------- sections ---------- */
+details.sec{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:11px 12px;display:flex;gap:9px;align-items:center;font-weight:700;font-size:14px;background:var(--card2)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .cav{margin-inline-start:auto;font-size:11px;color:var(--mu);transition:transform .2s}
+details.sec[open]>summary .cav{transform:rotate(180deg)}
+.secbody{padding:4px 10px 10px}
+.snum{width:24px;height:24px;border-radius:7px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+[data-theme=dark] .snum{background:var(--ac2);color:#111}
+/* ---------- item ---------- */
+.it{padding:12px 4px;border-bottom:1px dashed var(--bd)}
+.it:last-child{border-bottom:0}
+.it.flagged{background:linear-gradient(90deg,transparent,var(--rb));border-radius:10px}
+[data-theme=dark] .it.flagged{background:linear-gradient(90deg,transparent,rgba(248,113,113,.08))}
+.qhead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.qno{font-weight:800;font-size:12.5px;background:var(--nb);color:var(--tx);border-radius:6px;padding:1px 7px}
+.qtext{font-size:14px;white-space:pre-line;margin-bottom:8px}
+.enorig{font-size:12px;color:var(--mu);margin:0 0 8px}
+.enorig summary{cursor:pointer;font-weight:600;padding:2px 0}
+.enorig div{white-space:pre-line;padding:6px 8px;background:var(--card2);border-radius:8px;margin-top:4px;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.opt{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--mu);line-height:1.2;min-height:42px}
+.opt:hover{border-color:var(--ac)}
+.opt[aria-pressed=true]{color:#fff;border-color:transparent}
+.opt[data-v=y][aria-pressed=true]{background:var(--g)}
+.opt[data-v=h][aria-pressed=true]{background:var(--y)}
+.opt[data-v=n][aria-pressed=true]{background:var(--r)}
+.opt[data-v=na][aria-pressed=true]{background:var(--n)}
+.note{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:13.5px;resize:vertical}
+.note.need{border-color:var(--r);background:var(--rb)}
+.note:focus{outline:2px solid var(--ac2);outline-offset:1px}
+.ph{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumb{position:relative;width:56px;height:56px;border-radius:9px;overflow:hidden;border:1px solid var(--bd);background:var(--card2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb b{position:absolute;top:0;inset-inline-end:0;background:rgba(0,0,0,.62);color:#fff;width:18px;height:18px;display:grid;place-items:center;font-size:12px;border-end-start-radius:8px;cursor:pointer}
+.wtag{font-size:11px;font-weight:700;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:1px 8px}
+.wtag.pend{color:var(--y);border-color:var(--y);background:var(--yb);cursor:pointer}
+.rtag{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;border:1px solid}
+.rtag.hi{color:var(--r);border-color:var(--r);background:var(--rb)}
+.rtag.md{color:var(--y);border-color:var(--y);background:var(--yb)}
+.rtag.lo{color:var(--n);border-color:var(--bd);background:var(--nb)}
+
+.xbtn{border:0;background:transparent;color:var(--mu);font-size:16px;line-height:1;cursor:pointer;padding:3px 7px;border-radius:7px;flex:none}
+.xbtn:hover{background:var(--rb);color:var(--r)}
+.opt i{display:block;font-style:normal;font-size:10px;opacity:.8;font-weight:800;letter-spacing:.4px;margin-top:1px}
+.sug{margin:-3px 0 8px}
+.it.off{opacity:.5}
+.prevc div{background:var(--card2);border-inline-start:3px solid var(--bd);padding:6px 8px;border-radius:0 8px 8px 0}
+.qhead .sp{flex:1}
+/* ---------- sample tables ---------- */
+.sample{margin:10px 0 4px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--bg)}
+.sample>.sh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 10px;background:var(--card2);cursor:pointer;font-weight:700;font-size:13px}
+.sample .sb{padding:10px;display:none}
+.sample.open .sb{display:block}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+table.st{border-collapse:collapse;width:100%;min-width:820px;font-size:12px}
+table.st th,table.st td{border-bottom:1px solid var(--bd);padding:5px 6px;text-align:start;vertical-align:middle;white-space:nowrap}
+table.st th{background:var(--card2);font-size:11.5px;color:var(--mu);font-weight:700;position:sticky;top:0}
+table.st td input,table.st td select{width:100%;min-width:74px;padding:4px 6px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);font-size:12px}
+table.st td input[type=number]{min-width:58px}
+table.st tr.fail td{background:var(--rb)}
+table.st tr.pass td{background:var(--gb)}
+[data-theme=dark] table.st tr.fail td{background:rgba(248,113,113,.1)}
+[data-theme=dark] table.st tr.pass td{background:rgba(74,222,128,.08)}
+.sres{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;padding:8px 2px 0;color:var(--mu)}
+.sres b{color:var(--tx)}
+/* ---------- modals / report ---------- */
+dialog{border:0;border-radius:16px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--card);color:var(--tx);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(9,12,16,.55)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--bd);font-weight:700}
+.dlg-b{padding:12px 14px;max-height:70vh;overflow:auto}
+.dlg-f{padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.hrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;margin-bottom:7px;gap:10px;flex-wrap:wrap}
+.hrow .hm{font-size:12px;color:var(--mu)}
+.empty{text-align:center;color:var(--mu);padding:18px;font-size:13px}
+#report{display:none;background:#fff;color:#111}
+.rp{max-width:820px;margin:0 auto;padding:22px}
+.rp h1{font-size:19px}
+.rp .meta{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:12.5px}
+.rp .meta td{border:1px solid #d5d5d5;padding:5px 8px}
+.rp .meta td:first-child{background:#f4f4f5;font-weight:700;width:120px}
+.rp h3{font-size:14px;margin:16px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}
+.rp .big{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid #111;border-radius:10px;padding:10px 14px;margin-bottom:6px}
+.rp .big b{font-size:30px;line-height:1}
+.rp .scwrap{overflow-x:auto}
+.rp table.sc{width:100%;min-width:520px;border-collapse:collapse;font-size:12px}
+.rp table.sc th,.rp table.sc td{border:1px solid #d5d5d5;padding:4px 6px;text-align:start}
+.rp table.sc th{background:#f4f4f5}
+.rp .nc{border:1px solid #d5d5d5;border-radius:8px;padding:8px 10px;margin-bottom:7px;font-size:12.5px;page-break-inside:avoid}
+.rp .nc .t{font-weight:700;margin-bottom:3px}
+.rp .nc .n{white-space:pre-line;color:#333;background:#fafafa;border-inline-start:3px solid #b91c1c;padding:5px 8px;margin-top:4px;border-radius:0 6px 6px 0}
+.rp .nc img{max-width:150px;max-height:150px;border:1px solid #d5d5d5;border-radius:6px;margin:4px 4px 0 0}
+.rp .sig{display:flex;gap:30px;margin-top:26px;font-size:12px}
+.rp .sig div{flex:1;border-top:1px solid #111;padding-top:4px}
+.rp .foot{margin-top:18px;font-size:10.5px;color:#666;text-align:center}
+/* ---------- toast ---------- */
+#toast{position:fixed;inset-inline:50%;bottom:18px;transform:translateX(50%);background:#111;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:99;display:none;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw}
+[dir=ltr] #toast{transform:translateX(-50%)}
+@media (max-width:560px){
+ .sbar{display:grid;grid-template-columns:auto auto 1fr;gap:5px 8px;align-items:center}
+ .gauge{grid-column:1;grid-row:1}
+ .gauge b{font-size:24px}
+ #st{grid-column:2;grid-row:1}
+ #gaps{grid-column:3;grid-row:1;justify-self:end}
+ .track{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+ #saved{grid-column:1/-1;grid-row:3;justify-self:end;font-size:11px;padding:0}
+}
+@media (max-width:620px){
+ .tblwrap{overflow:visible;border:0;background:transparent}
+ table.st{min-width:0;width:100%;display:block}
+ table.st thead{display:none}
+ table.st tbody{display:block}
+ table.st tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;padding:7px 8px;background:var(--card)}
+ table.st td{display:flex;flex-direction:column;border:0;padding:0;font-size:11.5px;white-space:normal}
+ table.st td::before{content:attr(data-l);font-size:10px;color:var(--mu);font-weight:700}
+ table.st td.rn{grid-column:1/-1;font-weight:800;font-size:12.5px;color:var(--mu)}
+ table.st td.rn::before{content:""}
+ table.st td.rres{font-size:11px;font-weight:700}
+}
+@media (max-width:520px){
+ body{font-size:14.5px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+ .filters .chip{flex:none}
+ .filters input[type=search]{flex:none;min-width:150px}
+
+ .opts{grid-template-columns:repeat(2,1fr)}
+ .gauge b{font-size:23px}
+ main{padding:10px}
+ .rp{padding:12px}
+}
+/* ---------- print ---------- */
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff!important;color:#000!important;font-size:11.5pt}
+ header,.sbar,main,#toast,dialog{display:none!important}
+ #report{display:block!important}
+ .rp{max-width:none;padding:0}
+ .rp h3{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="brand">
+      <div class="logo">2S</div>
+      <div><b id="ttl">تدقيق زيارة الفرع</b><small id="sub">2S Visit Audit 2026</small></div>
+    </div>
+    <div class="sp"></div>
+    <button class="btn sm" id="bLang">English</button>
+    <button class="btn sm" id="bTheme" title="الوضع الليلي">☾</button>
+    <button class="btn sm" id="bHist">السجل</button>
+    <button class="btn sm" id="bExport">تصدير</button>
+    <button class="btn sm p" id="bReport">التقرير</button>
+    <button class="btn sm" id="bNew">جديد</button>
+  </div>
+  <div class="sbar">
+    <div class="gauge"><b id="pct">—</b><span id="pg">0/0</span></div>
+    <div class="track"><i id="bar"></i></div>
+    <span class="pill ghost" id="st">—</span>
+    <span class="pill ghost" id="gaps">نواقص: 0</span>
+    <span class="pill ghost" id="saved">—</span>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="hdrCard">
+    <h2><span id="hdrTitle">بيانات الزيارة</span><span class="hint" id="hdrHint"></span></h2>
+    <div class="grid" id="hd"></div>
+  </section>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="ابحث في البنود…">
+    <button class="chip" id="fUn">غير مجاب فقط</button>
+    <button class="chip" id="fBad">غير مطابق / نصف</button>
+    <button class="chip" id="fHi">عالي الخطورة</button>
+    <button class="chip" id="fEx">إظهار البنود المخفية</button>
+    <button class="chip" id="fExp">فتح كل الأقسام</button>
+  </div>
+
+  <div id="root"></div>
+
+  <div class="card" style="text-align:center">
+    <div class="hint" id="footNote">البيانات محفوظة على هذا الجهاز فقط (بدون إنترنت وبدون أي سيرفر).</div>
+  </div>
+</main>
+
+<dialog id="dlgHist">
+  <div class="dlg-h"><span id="dlgHistT">سجل الزيارات</span><span class="sp"></span><button class="btn sm" data-close="dlgHist">✕</button></div>
+  <div class="dlg-b" id="histList"></div>
+  <div class="dlg-f"><button class="btn" data-close="dlgHist">إغلاق</button></div>
+</dialog>
+
+<dialog id="dlgExp">
+  <div class="dlg-h"><span id="dlgExpT">تصدير</span><span class="sp"></span><button class="btn sm" data-close="dlgExp">✕</button></div>
+  <div class="dlg-b" id="expBody"></div>
+  <div class="dlg-f"><button class="btn" data-close="dlgExp">إغلاق</button></div>
+</dialog>
+
+<dialog id="dlgRep">
+  <div class="dlg-h"><span id="dlgRepT">تقرير الزيارة</span><span class="sp"></span><button class="btn sm" data-close="dlgRep">✕</button></div>
+  <div class="dlg-b" id="repBody" style="background:#fff;color:#111"></div>
+  <div class="dlg-f"><button class="btn" data-close="dlgRep">إغلاق</button><button class="btn p" id="bPrint">طباعة / PDF</button></div>
+</dialog>
+
+<div id="report"></div>
+<div id="toast"></div>
+<script>
+/* ===== 2S Visit Audit 2026 — offline single-file app ===== */
+const DATA = {"sections": [{"n": 1, "en": "1. Store Readying Process", "ar": "تجهيز الفرع"}, {"n": 2, "en": "2. Physical cash verification", "ar": "جرد النقدية الفعلي"}, {"n": 3, "en": "3. Cash Collection & Banking", "ar": "تحصيل النقدية والإيداع البنكي"}, {"n": 4, "en": "4. Keys Management", "ar": "إدارة المفاتيح"}, {"n": 5, "en": "5. Cash Storage", "ar": "تخزين النقدية"}, {"n": 6, "en": "6. Refunds/ Returns", "ar": "المرتجعات والاستبدال"}, {"n": 7, "en": "7. Manual Invoice", "ar": "الفواتير اليدوية"}, {"n": 8, "en": "8. Customer Service", "ar": "خدمة العملاء"}, {"n": 9, "en": "9. Security Tagging", "ar": "الأمان والتاجات"}, {"n": 10, "en": "10. Visual Merchandising", "ar": "العرض البصري (VM)"}, {"n": 11, "en": "11. Discount", "ar": "الخصومات"}, {"n": 12, "en": "12. Inventory Management", "ar": "إدارة المخزون"}, {"n": 13, "en": "13. Application User Account Management", "ar": "حسابات مستخدمي النظام"}, {"n": 14, "en": "14. Fire & Health Safety Management", "ar": "السلامة والصحة والحريق"}, {"n": 15, "en": "15. Assets & Handover store Management", "ar": "الأصول وتسليم الفرع"}, {"n": 16, "en": "16. Fitting rooms Management", "ar": "غرف القياس"}, {"n": 17, "en": "17. Staff Inspection & incident reporting Management", "ar": "تفتيش الموظفين والحوادث"}, {"n": 18, "en": "18. Department managers' numbers & emergency numbers", "ar": "أرقام الإدارة والطوارئ"}, {"n": 19, "en": "19. Quality Control Management", "ar": "مراقبة الجودة"}, {"n": 20, "en": "20. Statutory Compliance", "ar": "الالتزام القانوني"}, {"n": 21, "en": "21. Lost And Found Management", "ar": "المفقودات"}, {"n": 22, "en": "22. Additional issues reached during the audit visit", "ar": "ملاحظات إضافية أثناء الزيارة"}], "items": [{"sec": 0, "id": "1.1", "en": "Whether timings as per CCTV and POS are matching/same? (Maximum is (+-)5 Minutes)", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "time is matching", "_m": 0, "ar": "هل توقيت الكاميرات (CCTV) مطابق لتوقيت الـ POS؟ (الفرق الأقصى ±5 دقائق)", "extra": false, "sample": null, "did": "1.1", "k": "0"}, {"sec": 0, "id": "1.2", "en": "Whether store opening timings for sessions are adhered as per company timing ? (first session maximum 15 minutes before trading hours)", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "store opening sessions in time", "_m": 1, "ar": "هل مواعيد فتح الفرع للجلسات ملتزمة بمواعيد الشركة؟ (أول جلسة قبل بداية التشغيل بـ 15 دقيقة كحد أقصى)", "extra": false, "sample": null, "did": "1.2", "k": "1"}, {"sec": 0, "id": "1.3", "en": "Whether store opened and closed by two person at least, Whether store is ready to serve the customer before the start of normal trading hours?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "store opening and closing by two persons and store was ready", "_m": 2, "ar": "1- هل الفرع ملتزم بـ SOP فتح الفرع؟\n2- هل الفرع يُفتح ويُقفل بشخصين على الأقل؟\n3- هل الفرع جاهز لخدمة العملاء قبل بداية مواعيد التشغيل الرسمية؟", "extra": false, "sample": null, "did": "1.3", "k": "2"}, {"sec": 0, "id": "1.4", "en": "Whether all staff wear the complete uniform, Whether all staff adhered about instructions of the general appearance?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "all staff wear a complete uniform", "_m": 3, "ar": "هل كل الموظفين بالزي الرسمي الكامل، وهل يلتزمون بتعليمات المظهر العام حسب الـ SOP؟", "extra": false, "sample": null, "did": "1.4", "k": "3"}, {"sec": 0, "id": "1.5", "en": "Whether the display monitor is show the video of season, whether cash counter is ready for operation before operation time?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "NI", "prev": "date 29/10/2026 cash counter wasn't ready", "_m": 4, "ar": "هل شاشة العرض بتعرض فيديو الموسم؟ وهل الكاشير جاهز للعمل قبل وقت التشغيل؟", "extra": false, "sample": null, "did": "1.5", "k": "4"}, {"sec": 0, "id": "1.6", "en": "Whether Daily floor walk checklist are completed as per guidelines provided by area manager ?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 5, "ar": "هل تشيك ليست الجولة اليومية على الأرضية مكتملة حسب تعليمات مدير المنطقة؟", "extra": false, "sample": null, "did": "1.6", "k": "5"}, {"sec": 0, "id": "1.7", "en": "Whether branch’s Phone is using to answer the customer questions? (random calling must done before the audit visit)", "ar": "هل تليفون الفرع مستخدم للرد على أسئلة العملاء؟ (لازم اتصال عشوائي قبل زيارة الأوديت)", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "1.7", "k": "6"}, {"sec": 1, "id": "2.3", "en": "1-Whether handover the safe between morning shift and night shift is done daily or not?\n2- In case of handover the safe between morning shift and night shift is not done, Whether the email was sent in the same day for the audit and area manager?\" logic reason is required \"", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "done as per sop", "_m": 9, "ar": "1- هل تسليم الخزنة بين وردية الصباح والمساء بيتم يومياً؟ (التسليم لازم يكون بكل محتويات الخزنة)\n2- لو التسليم مش بيتم، هل اتبعت إيميل في نفس اليوم للأوديت ومدير المنطقة؟ (لازم ذكر السبب)", "extra": false, "sample": null, "did": "2.3", "k": "7"}, {"sec": 1, "id": "2.1", "en": "Whether the safe content sheet is matching that actual in safe or not ?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "safe content is matching", "_m": 7, "ar": "هل ورقة محتويات الخزنة مطابقة للموجود فعلياً في الخزنة؟", "extra": false, "sample": null, "did": "2.1", "k": "8"}, {"sec": 1, "id": "2.2", "en": "Whether updated the safe content and manager signature done daily or not? \"as daily basis at end of day\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 8, "ar": "هل يتم تحديث محتويات الخزنة وتوقيع المدير يومياً في نهاية اليوم؟", "extra": false, "sample": null, "did": "2.2", "k": "9"}, {"sec": 2, "id": "3.1", "en": "Whether sales cash amount is deposited in full? However, whether any variance of the deposit. informed finance team is done or not?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "sales cash amount is deposited in full", "_m": 10, "ar": "هل مبلغ الكاش من المبيعات بيتودع كامل؟ ولو فيه فرق في الإيداع، هل تم إبلاغ الإدارة المالية بيه؟", "extra": false, "sample": null, "did": "3.1", "k": "10"}, {"sec": 2, "id": "3.2", "en": "1-Whether a delay in uploading deposit data to the ODOO system via \"bank deposit\" field?\nThe upload should occur on the same day of the deposit.\n2- If the update is made after the same day as the deposit, was the reason for the update recorded in the \"Remarks field\" or not?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 11, "ar": "1- هل فيه تأخير في رفع بيانات الإيداع على Odoo من خلال خانة \"bank deposit\"؟ الرفع لازم يكون في نفس يوم الإيداع.\n2- لو الرفع حصل بعد نفس يوم الإيداع، هل السبب مكتوب في خانة \"Remarks\"؟", "extra": false, "sample": null, "did": "3.2", "k": "11"}, {"sec": 2, "id": "3.8", "en": "whether step take money out was done during take the money from the cash drawer and on cash counter? \"not before or after\" \" The receiver must be outside the cash counter\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "done as per sop", "_m": 15, "ar": "هل خطوة take money out تمت أثناء سحب الفلوس من درج الكاش وعلى الكاشير نفسه؟ (مش قبل ولا بعد) — والمستلم لازم يكون برّه الكاشير", "extra": false, "sample": null, "did": "3.8", "k": "12"}, {"sec": 2, "id": "3.3", "en": "Whether following verification is conducted during cash collection by the collection agency staff (wherever cash collection agencies are appointed):\n1) IDs of officials coming for cash collection.\n2) Collection process is covered under CCTV cameras.\n3) Time of arrival and departure times is recorded in the receipt.\n4) Only Allow to collection the deposit by cash collection company bag.\n5) Must ensuring about closing the seal under CCTV.\n                 OR\nIncase of cash collection by 2S employees, whether received the deposit and signature from who is received it, And the take over covered under CCTV?\n         Or\nIncase of cash collection by 2S driver or accounting representative,\n1- Handover the deposit by courrier receipt and take receiver signature.\n2- Send email to finance team with attached the courrier receipt to take the finance team cofirmation.\n\nIncase of foreign currency by 2S driver or accounting representative,\n1- Handover the deposit by courrier receipt and take receiver signature.\n2- Send email to finance team with attached the courrier receipt to take the finance team cofirmation.", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "cash collection by 2S employee as per sop", "_m": 12, "ar": "هل يتم التحقق الآتي عند تحصيل النقدية بواسطة شركة التحصيل (حيثما توجد شركة تحصيل):\n1) هوية الأشخاص اللي بييجوا للتحصيل.\n2) عملية التحصيل مغطاة بكاميرات المراقبة.\n3) وقت الوصول والمغادرة مسجّل في الإيصال.\n4) لا يُسمح بالتحصيل إلا بكيس شركة التحصيل.\n5) التأكد من غلق السيل تحت الكاميرات.\nأو\nفي حالة التحصيل بواسطة موظفي 2S: هل تم استلام المبلغ والتوقيع من المستلم، والتسليم مغطى بالكاميرات؟\nأو\nفي حالة التحصيل بواسطة سائق 2S أو مندوب الحسابات:\n1- تسليم الإيداع بإيصال كوريير وأخذ توقيع المستلم.\n2- إرسال إيميل للمالية مرفق بيه إيصال الكوريير لأخذ تأكيد المالية.\nوفي حالة عملة أجنبية بواسطة سائق 2S أو مندوب الحسابات: نفس الخطوتين.", "extra": false, "sample": null, "did": "3.3", "k": "13"}, {"sec": 2, "id": "3.4", "en": "1-Whether \"over/ short\" for all of sessions is updated within 24 hours?\n2- If there is a system problem, is an email sent to notify the audit manager and the finance team of the delay?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 13, "ar": "1- هل تم تحديث \"over/short\" لكل الجلسات خلال 24 ساعة؟\n2- لو فيه مشكلة في السيستم، هل اتبعت إيميل لإبلاغ مدير الأوديت والإدارة المالية بالتأخير؟", "extra": false, "sample": null, "did": "3.4", "k": "14"}, {"sec": 2, "id": "3.5", "en": "In Case \"Take Money Out from sessions\",Whether expenses documents with the approvals was attached to finance in time?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "expenses documents with the approvals was attached", "_m": 14, "ar": "في حالة \"Take Money Out\" من الجلسات: هل مستندات المصروف بموافقاتها اترفقت للمالية في وقتها؟", "extra": false, "sample": null, "did": "3.5", "k": "15"}, {"sec": 2, "id": "3.6", "en": "1- In Case using IOU to take money from the sessions ,Wether expenses are limited as per SOP and all steps are as per SOP?\n2- In case using IOU to take money from the deposit , Whether expencses was approved as per SOP?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "using IOU as per sop", "_m": 16, "ar": "1- في حالة استخدام IOU لسحب فلوس من الجلسات: هل المصروفات في حدود الـ SOP وكل الخطوات حسب الـ SOP؟\n2- في حالة استخدام IOU لسحب فلوس من الإيداع: هل المصروفات معتمدة حسب الـ SOP؟", "extra": false, "sample": null, "did": "3.6", "k": "16"}, {"sec": 2, "id": "3.9", "en": "In Case using IOU to take money from the sessions or the safe to change money ,Wether time of received the money and time of come back was registered ?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NA", "prev": "IOU not used for change money", "_m": 17, "ar": "في حالة استخدام IOU لسحب فلوس من الجلسات أو الخزنة لتغيير فكة: هل تم تسجيل وقت استلام الفلوس ووقت رجوعها؟", "extra": false, "sample": null, "did": "3.9", "k": "17"}, {"sec": 2, "id": "3.7", "en": "Whether any wrong entered the amount that was counted during the closing of the sessions? \"Cash / Credit\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "haven't any wrong entry", "_m": 18, "ar": "هل حصل إدخال خاطئ للمبلغ المعدود عند فتح أو قفل الجلسات؟ (كاش / كريديت)", "extra": false, "sample": null, "did": "3.7", "k": "18"}, {"sec": 2, "id": "3.1-ب", "en": "whether the cash (float) amount is registered during both the opening and closing the sessions?", "ar": "هل مبلغ الفكة (float) مسجّل عند فتح وقفل الجلسات؟", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "3.1-ب", "k": "19"}, {"sec": 3, "id": "4.1", "en": "Whether key holder matrix is approved from area manager & HR Manager?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "key holder matrix is approved from area manager", "_m": 20, "ar": "هل مصفوفة حائزي المفاتيح (key holder matrix) معتمدة من مدير المنطقة ومدير الموارد البشرية؟", "extra": false, "sample": null, "did": "4.1", "k": "20"}, {"sec": 3, "id": "4.2", "en": "Whether keys are in custody of authorized person as per approved store key matrix? \"registered in log book as per SOP\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "done as per sop", "_m": 21, "ar": "هل المفاتيح في عهدة الأشخاص المصرح لهم حسب مصفوفة مفاتيح الفرع المعتمدة؟ (ومسجلة في دفتر المفاتيح حسب الـ SOP)", "extra": false, "sample": null, "did": "4.2", "k": "21"}, {"sec": 3, "id": "4.3", "en": "Whether the temporary cases of handover the keys are approved from area manager?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "NA", "prev": "haven't", "_m": 22, "ar": "هل حالات تسليم المفاتيح المؤقتة معتمدة من مدير المنطقة؟", "extra": false, "sample": null, "did": "4.3", "k": "22"}, {"sec": 4, "id": "5.1", "en": "Whether cash is always covered under CCTV (in cash drawer & The Safe) only? (Cash shall not be left unattended at any point of time in the store (outside cash drawer & the safe)", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "Cash is always under CCTV", "_m": 23, "ar": "هل النقدية دائماً تحت تغطية الكاميرات (في درج الكاش وفي الخزنة فقط)؟ (ممنوع ترك النقدية بدون مراقبة في أي وقت داخل الفرع خارج الدرج والخزنة)", "extra": false, "sample": null, "did": "5.1", "k": "23"}, {"sec": 4, "id": "5.2", "en": "Whether a POS key outside the safe, only in case of exception? (Any exception for using POS key should be recorded in key handover logbook with reason)", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "used cash drawer keys and registered in log book", "_m": 24, "ar": "هل مفتاح POS خارج الخزنة في حالات استثنائية فقط؟ (أي استثناء لاستخدام مفتاح POS لازم يتسجل في دفتر تسليم المفاتيح مع السبب)", "extra": false, "sample": null, "did": "5.2", "k": "24"}, {"sec": 4, "id": "5.3", "en": "Whether found any cash in cash drawer without \"float,deposit,over cash\" or not?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "didn't found any cash in cash drawer without float or deposit", "_m": 25, "ar": "هل وُجد كاش في درج الكاش بدون تصنيف \"float / deposit / over cash\"؟", "extra": false, "sample": null, "did": "5.3", "k": "25"}, {"sec": 5, "id": "6.1", "en": "Whether exchange/refund policy is properly visible to customers in the store? \"in front of cash counter\"", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "exchange policy is visible", "_m": 26, "ar": "هل سياسة الاستبدال والاسترجاع ظاهرة للعملاء في الفرع؟ (أمام الكاشير)", "extra": false, "sample": null, "did": "6.1", "k": "26"}, {"sec": 5, "id": "6.2", "en": "1) Whether inspection of Returns/Exchange done as per policy before processing in the system? (Physical inspection Verification of item vis -a-vis System (POS) invoice to be performed by store management or cashier)\n2) In case of return items not have soft security tag, Whether the manager put hard tag to items returned?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "done as per sop", "_m": 27, "ar": "1) هل يتم فحص المرتجعات/الاستبدال حسب السياسة قبل تنفيذها على السيستم؟ (فحص فعلي للقطعة مقابل فاتورة الـ POS بواسطة إدارة الفرع أو الكاشير)\n2) لو القطع المرتجعة مفيهاش سوفت تاج، هل المدير بيحط هارد تاج على القطع المرتجعة؟", "extra": false, "sample": null, "did": "6.2", "k": "27"}, {"sec": 5, "id": "6.3", "en": "Whether the exchange without invoice is done as per the SOP at the below cases:\n1) if the item exceeded the exchange & refund policy ( 30 days) :\n- It's amust to send an e-mail to your area manager to get pre-approval\n2) if we have an item have an approval from quality control Manager and the item exceeded the exchange & refund policy ( 30 days)\n- proceed the transaction is done after give your area manager announcement by e-mail\n3) In case of return items in bundle offer. Must provide all of item codes in email request the approval from the area manager.\n4) In case of adjusting SOH of item. must take instruction from stock control team then take your area manager confirmation.", "w": 3, "wPend": false, "risk": "High", "prevRating": "NA", "prev": "have an issue in odoo 19 report", "_m": 28, "ar": "هل الاستبدال بدون فاتورة بيتم حسب الـ SOP في الحالات الآتية:\n1) لو القطعة تعدّت سياسة الاستبدال والاسترجاع (30 يوم): لازم إيميل لمدير المنطقة لأخذ موافقة مسبقة.\n2) لو القطعة عندها موافقة من مدير مراقبة الجودة وتعدّت 30 يوم: تتم العملية بعد إبلاغ مدير المنطقة بالإيميل.\n3) في حالة المرتجعات في عروض الباندل: لازم ذكر كل أكواد القطع في إيميل طلب الموافقة من مدير المنطقة.\n4) في حالة تعديل SOH لأي قطعة: لازم تعليمات من فريق التحكم بالمخزون ثم تأكيد مدير المنطقة.", "extra": false, "sample": null, "did": "6.3", "k": "28"}, {"sec": 5, "id": "6.4", "en": "In case of delete item/s . Whether the manager is inspection the item/s or not \"Physical inspection Verification of item vis -a-vis System\". In case of delete item/s not have soft tag. whether the manager put hard tag or not?", "ar": "في حالة حذف قطعة/قطع: هل المدير بيفحص القطع فعلياً مقابل السيستم؟ ولو القطع المحذوفة مفيهاش سوفت تاج، هل المدير بيحط هارد تاج؟", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "6.4", "k": "29"}, {"sec": 5, "id": "6.5", "en": "Whether cash refund is made as per policy?\na) No cash refunds to be done against non- cash tender used in Original transaction\nb) Accounting team confirmation is required in case of cash refunds to be done against non- cash tender used in Original transaction", "ar": "هل الاسترجاع النقدي بيتم حسب السياسة؟\na) ممنوع استرجاع نقدي مقابل معاملة أصلية غير نقدية.\nb) موافقة الإدارة المالية مطلوبة في حالة الاسترجاع النقدي مقابل معاملة أصلية غير نقدية.", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "6.5", "k": "30"}, {"sec": 5, "id": "6.6", "en": "1- Whether the customer return procedures done daily basis as per SOP?\n2- Whether missing items is resolved within 24 hours by store manager or deputy manager?", "ar": "1- هل إجراءات مرتجع العميل بتتم يومياً حسب الـ SOP؟\n2- هل القطع المفقودة بيتم حلها خلال 24 ساعة بواسطة مدير الفرع أو نائبه؟", "w": 3, "wPend": false, "risk": "High", "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "6.6", "k": "31"}, {"sec": 6, "id": "7.1", "en": "1) Whether stock of Manual invoice books is confirmed (from\\to) finance team ?\n2) Whether all unused manual bill books are kept in safe custody all the time?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "all unused manual bill books are kept in safe", "_m": 32, "ar": "1) هل مخزون دفاتر الفواتير اليدوية مؤكد (من/إلى) مع الإدارة المالية؟\n2) هل كل دفاتر الفواتير غير المستخدمة محفوظة في الخزنة طول الوقت؟", "extra": false, "sample": null, "did": "7.1", "k": "32"}, {"sec": 6, "id": "7.2", "en": "Whether:\n1) All manual invoices are used in serial order & reasons for usage of manual invoices are mentioned on invoice?\n2) All manual invoices used/prepared have Store Manager's\\incharge approval & Issuing Cashier signature And mentioned the session ID?\n3) All copies of manual invoices are available in the book, in case of cancelled invoices?\n4) Any overwriting or delete or modify in manual invoices are approved by Store Manager/Incharge?\n5)  Date of usage manual invoices are mentioned on invoice?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "done as per sop", "_m": 33, "ar": "هل:\n1) كل الفواتير اليدوية مستخدمة بالترتيب المسلسل والسبب مكتوب على الفاتورة؟\n2) كل الفواتير اليدوية المستخدمة/المُعدّة عليها موافقة مدير الفرع/المسؤول وتوقيع الكاشير المُصدر ورقم الجلسة؟\n3) كل نسخ الفواتير اليدوية موجودة في الدفتر في حالة الفواتير الملغاة؟\n4) أي شطب أو حذف أو تعديل في الفواتير اليدوية معتمد من مدير الفرع/المسؤول؟\n5) تاريخ استخدام الفاتورة اليدوية مكتوب عليها؟", "extra": false, "sample": null, "did": "7.2", "k": "33"}, {"sec": 6, "id": "7.3", "en": "Whether manual invoices are updated in system within time 24 hours of transaction & system invoices are attached with it and invoice reference number is mentioned on manual invoices as an evidence of updation?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 34, "ar": "هل الفواتير اليدوية بتتحدث على السيستم خلال 24 ساعة من المعاملة، وفاتورة السيستم مرفقة معاها، ورقم الفاتورة المرجعي مكتوب على الفاتورة اليدوية كإثبات للتحديث؟", "extra": false, "sample": null, "did": "7.3", "k": "34"}, {"sec": 7, "id": "8.4", "en": "1- In case of reservation via PCR, the reservation will be 48 hours from store receiving the PCR?\n2- If the store receiving the item that reservation via PCR. by anuther customer return, the reservation will be 48 hours from the SMS sent to store manager?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NA", "prev": "haven't", "_m": 38, "ar": "1- في حالة الحجز عن طريق PCR: الحجز 48 ساعة من استلام الفرع للـ PCR؟\n2- لو الفرع استلم القطعة المحجوزة عن طريق PCR من مرتجع عميل تاني: الحجز 48 ساعة من رسالة الـ SMS لمدير الفرع؟", "extra": false, "sample": null, "did": "8.4", "k": "35"}, {"sec": 7, "id": "8.1", "en": "Whether sign of customer survey policy is displayed at the store? \" in front of cash counter\"", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "sign of customer survey is visible", "_m": 35, "ar": "هل لافتة سياسة استبيان العملاء معروضة في الفرع؟ (أمام الكاشير)", "extra": false, "sample": null, "did": "8.1", "k": "36"}, {"sec": 7, "id": "8.2", "en": "1) Whether Customer Feedback are timely resolved/actioned by Store Management within 24 hours.?\n2) In case of customer feedback is for other branch or online department...etc. Whether the store management is send the feedback to they via email to contact   with the customer within 24 hours?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 36, "ar": "1) هل شكاوى العملاء بيتم حلها/التصرف فيها بواسطة إدارة الفرع خلال 24 ساعة؟\n2) لو الشكوى خاصة بفرع تاني أو قسم الأونلاين... إلخ، هل إدارة الفرع بتبعت الشكوى لهم بالإيميل للتواصل مع العميل خلال 24 ساعة؟", "extra": false, "sample": null, "did": "8.2", "k": "37"}, {"sec": 7, "id": "8.3", "en": "1)Whether Customer reservation was done as per company policy ? (The Reservation will be 48 hours of full price items from date of reservation\nThe Reservation will be 24 hours of discount items from date of reservation)\n2 ) In case of staff reservation. Whether the staff reservation is approved \"signature\"from store management or not?", "w": 3, "wPend": false, "risk": "High", "prevRating": "NI", "prev": "reservation data not complete missed customer name", "_m": 37, "ar": "1) هل حجز العملاء بيتم حسب سياسة الشركة؟ (الحجز 48 ساعة لقطع السعر الكامل من تاريخ الحجز، و24 ساعة لقطع الخصم من تاريخ الحجز)\n2) في حالة حجز الموظفين: هل الحجز معتمد بتوقيع من إدارة الفرع؟", "extra": false, "sample": null, "did": "8.3", "k": "38"}, {"sec": 7, "id": "8.5", "en": "Whether the store management evaluate the cashiers' performance at least twice a week?\nThe evaluation forms, accompanied by the signatures of the manager and the cashier, and the time of the evaluation and Transaction Number , are reviewed and must be done at least twice a week.", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "NI", "prev": "missing one week", "_m": 39, "ar": "هل إدارة الفرع بتقيّم أداء الكاشيرين مرتين أسبوعياً على الأقل؟ (نماذج التقييم بتوقيع المدير والكاشير ووقت التقييم ورقم المعاملة لازم تتراجع، والتقييم مرتين أسبوعياً على الأقل)", "extra": false, "sample": null, "did": "8.5", "k": "39"}, {"sec": 8, "id": "9.1", "en": "Whether items on the floor are tagged by hard\\soft tag?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "checked 10 items", "_m": 40, "ar": "هل القطع على الأرضية عليها هارد/سوفت تاج؟", "extra": false, "sample": null, "did": "9.1", "k": "40"}, {"sec": 8, "id": "9.2", "en": "1. Whether items on the floor are Linked with RFID tag?\n2. Whether items on the floor have correct Link with RFID tag?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "checked 10 items", "_m": 41, "ar": "1. هل القطع على الأرضية مربوطة بتاج RFID؟\n2. هل الربط بين القطعة وتاج الـ RFID صحيح؟", "extra": false, "sample": null, "did": "9.2", "k": "41"}, {"sec": 8, "id": "9.3", "en": "Whether price of items on the floor are matching with the POS pricing? \"as per price tags on items\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "UN", "prev": "3 items of 10 have wrong price", "_m": 42, "ar": "هل سعر القطع على الأرضية مطابق لسعر الـ POS؟ (حسب برايس تاج القطع)", "extra": false, "sample": null, "did": "9.3", "k": "42"}, {"sec": 9, "id": "10.5", "en": "Are the goods being ironed when displayed?\nIf 10 or more pieces are found to be unironed, the entire point is forfeited.", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NA", "prev": "black Friday sale", "_m": 47, "ar": "هل البضاعة مكوية قبل العرض؟ (لو اتوجد 10 قطع أو أكثر غير مكوية، البند كله يسقط)", "extra": false, "sample": null, "did": "10.5", "k": "43"}, {"sec": 9, "id": "10.6", "en": "whether the branch layout match what is uploaded to the ODOO system?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "layout is matching", "_m": 48, "ar": "هل لاي أوت الفرع مطابق للمرفوع على Odoo؟", "extra": false, "sample": null, "did": "10.6", "k": "44"}, {"sec": 9, "id": "10.7", "en": "Whether \"price points\" as per company guideline?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "NA", "prev": "black Friday sale", "_m": 49, "ar": "هل \"price points\" حسب تعليمات الشركة؟", "extra": false, "sample": null, "did": "10.7", "k": "45"}, {"sec": 9, "id": "10.8", "en": "Whether random \"stock count for NT\" are matching with store SOH or not?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NI", "prev": "NT list isn't update by racks", "_m": 50, "ar": "هل الجرد العشوائي لقطع NT مطابق لـ SOH الفرع؟", "extra": false, "sample": null, "did": "10.8", "k": "46"}, {"sec": 9, "id": "10.9", "en": "Whether the store capacity is as per VM manager guideline?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NA", "prev": "black Friday sale", "_m": 51, "ar": "هل سعة الفرع (store capacity) حسب تعليمات مدير الـ VM؟", "extra": false, "sample": null, "did": "10.9", "k": "47"}, {"sec": 9, "id": "10.1", "en": "Whether all mannequins are properly attired & are in good condition?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NI", "prev": "mannequins in floor isn't clean", "_m": 43, "ar": "هل كل المانيكانات ملبسة بشكل صحيح وحالتها جيدة؟", "extra": false, "sample": null, "did": "10.1", "k": "48"}, {"sec": 9, "id": "10.2", "en": "Whether Daily floor walk checklist are completed as per guidelines provided by VM manager ?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NI", "prev": "date 25/10/2826 still in draft", "_m": 44, "ar": "هل تشيك ليست الجولة اليومية على الأرضية مكتملة حسب تعليمات مدير الـ VM؟", "extra": false, "sample": null, "did": "10.2", "k": "49"}, {"sec": 9, "id": "10.3", "en": "Whether the product care is taken into consideration during display on sales floor?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "product care is taken into consideration during display on sales floor", "_m": 45, "ar": "هل العناية بالمنتج (product care) مراعية أثناء العرض على الأرضية؟", "extra": false, "sample": null, "did": "10.3", "k": "50"}, {"sec": 9, "id": "10.4", "en": "Whether the window display compatible with the current event message?\nEvent message is from area manager VM, any change must be approved from VM area manager via email.", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "window is matching", "_m": 46, "ar": "هل عرض الفاترينة متوافق مع رسالة الحدث الحالية؟ (رسالة الحدث من VM مدير المنطقة، وأي تغيير لازم يكون معتمد من VM مدير المنطقة بالإيميل)", "extra": false, "sample": null, "did": "10.4", "k": "51"}, {"sec": 10, "id": "11.1", "en": "1- Whether manual discount is done by pre approval from area manager? As per SOP\n2- Approval has been taken with reasons?", "w": 3, "wPend": false, "risk": "High", "prevRating": "UN", "prev": "2617-126-000315 and 2617-126-000838 isn't send", "_m": 52, "ar": "1- هل الخصم اليدوي بموافقة مسبقة من مدير المنطقة حسب الـ SOP؟\n2- هل الموافقة مأخوذة مع ذكر الأسباب؟", "extra": false, "sample": null, "did": "11.1", "k": "52"}, {"sec": 10, "id": "11.3", "en": "Whether tracking of GC is update or not ? Whether receiving stock of GC is confirmed with H.O ?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "tracking is updated", "_m": 54, "ar": "هل تتبع الـ GC محدّث؟ وهل استلام مخزون الـ GC مؤكد مع المكتب الرئيسي؟", "extra": false, "sample": null, "did": "11.3", "k": "53"}, {"sec": 10, "id": "11.2", "en": "In case of buy 2 get 1 offer : Whether print the exchange transaction and new transaction with manager signature to audit review? Keep it together.", "ar": "في عرض Buy 2 Get 1: هل تم طباعة معاملة الاستبدال والمعاملة الجديدة بتوقيع المدير لمراجعة الأوديت؟ (تُحفظ مع بعض)", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "11.2", "k": "54"}, {"sec": 11, "id": "12.10", "en": "Whether the negative stock is \"solved/send to stock control team\" daily basis or not?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "send daily", "_m": 62, "ar": "هل المخزون السالب بيتبعت لفريق التحكم بالمخزون يومياً؟", "extra": false, "sample": null, "did": "12.10", "k": "55"}, {"sec": 11, "id": "12.7", "en": "Whether Stock at the back store is properly stacked & segregated department-wise/group wise (trading & non-trading items)?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NI", "prev": "staff clothes on goods rack however there's a specific place for staff lagged", "_m": 63, "ar": "هل مخزون المخزن الخلفي مرصّص ومفصول حسب القسم/المجموعة (قطع تجارية وغير تجارية)؟", "extra": false, "sample": null, "did": "12.7", "k": "56"}, {"sec": 11, "id": "12.1", "en": "Whether the product care is taken into consideration during storage in stock room ?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "product care is taken into consideration during storage in stock room", "_m": 67, "ar": "هل العناية بالمنتج مراعية أثناء العرض والتخزين في مخزن البضاعة؟", "extra": false, "sample": null, "did": "12.1", "k": "57"}, {"sec": 11, "id": "12.1", "en": "Whether transfers are confirmed within 48 hours of arrival at store ?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 55, "ar": "هل التحويلات مؤكدة خلال 48 ساعة من وصولها للفرع؟", "extra": false, "sample": null, "did": "12.1·2", "k": "58"}, {"sec": 11, "id": "12.5", "en": "Whether there is a delay in implementation the PCR transfer process (carried out via ODOO) for more than 48 hours?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "no delay observed", "_m": 60, "ar": "هل فيه تأخير في تنفيذ عملية تحويل PCR (اللي بتتم على Odoo) أكثر من 48 ساعة؟", "extra": false, "sample": null, "did": "12.5", "k": "59"}, {"sec": 11, "id": "12.2", "en": "Whether back order from tranfers immediately reported via email within 48 hours of delivery to warehouse, sending location, Inventory Controller and area manager?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NI", "prev": "back order MV/INT/01086 is back from MV/INT/01057 , MV/INT/01077 not send", "_m": 56, "ar": "هل الـ back order من التحويلات تم الإبلاغ عنه فوراً بالإيميل خلال 48 ساعة من التسليم للمخزن، إلى موقع الإرسال ومراقب المخزون ومدير المنطقة؟", "extra": false, "sample": "12.2", "did": "12.2", "k": "60"}, {"sec": 11, "id": "12.3", "en": "Whether random \"stock count\" are matching with store SOH or not?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "checked 10 items", "_m": 57, "ar": "هل الجرد العشوائي مطابق لـ SOH الفرع؟", "extra": false, "sample": null, "did": "12.3", "k": "61"}, {"sec": 11, "id": "12.4", "en": "whether store receiving the car sheet on odoo in same day of arrive the shipment or not?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "no delay observed", "_m": 59, "ar": "هل الفرع بيستلم الـ car sheet على Odoo في نفس يوم وصول الشحنة؟", "extra": false, "sample": "12.4", "did": "12.4", "k": "62"}, {"sec": 11, "id": "12.6", "en": "Whether stock of damaged and defective items are kept separately at the store?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "stock of defective items are kept separately at the store", "_m": 61, "ar": "هل مخزون القطع المعيبة محفوظ منفصل في الفرع بلافتة \"defective\"؟", "extra": false, "sample": null, "did": "12.6", "k": "63"}, {"sec": 11, "id": "12.8", "en": "In case back store\\floor having exit doors, Whether such doors are always locked (when not in official use) and was covered under CCTV?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "exit door is under CCTV", "_m": 65, "ar": "في حالة وجود أبواب خروج في المخزن الخلفي/الأرضية: هل الأبواب مقفولة دائماً (عند عدم الاستخدام الرسمي) ومغطاة بالكاميرات؟", "extra": false, "sample": null, "did": "12.8", "k": "64"}, {"sec": 11, "id": "12.9", "en": "Whether there is a delay in implementation the transfers process (carried out via ODOO from merchandise planer ) for more than 7 days?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "no delay observed", "_m": 66, "ar": "هل فيه تأخير في تنفيذ عملية التحويلات (اللي بتتم على Odoo من مخطط البضاعة) أكثر من 7 أيام؟", "extra": false, "sample": null, "did": "12.9", "k": "65"}, {"sec": 11, "id": "12.14", "en": "1) Whether the proper check is perform seal on the vehicle match with the seal number mentioned in the warehouse delivery note by authorized staff ?\n2) Whether the vehicle Stock return to warehouse/store) is sealed and seal number is mentioned on the transfer note/driver trip sheet?", "ar": "1) هل يتم فحص السيل على العربية ومطابقته برقم السيل المكتوب في إذن تسليم المخزن بواسطة موظف مصرح له؟\n2) هل مرتجع المخزون للعربية (للمخزن/الفرع) مختوم ورقم السيل مكتوب على إذن التحويل/شيت رحلة السواق؟", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "12.14", "k": "66"}, {"sec": 11, "id": "12.15", "en": "Whether last \"stock count\" shrinkage results were within acceptable target As per company norms?\n(company norms changing as per financial year)", "ar": "هل نتائج آخر جرد للعجز (shrinkage) في حدود المستهدف المقبول حسب معايير الشركة؟ (المعايير بتتغير حسب السنة المالية)", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "12.15", "k": "67"}, {"sec": 11, "id": "12.11-ب", "en": "(In case of transfers was created to store via ODOO but not sent to stores since 7 days ), Whether, the branch send email to the source distention and the the stock control team and the area manager to get the reason of delay?", "ar": "في حالة تحويلات اتعملت للفرع على Odoo وماتبعتتش للفرع من 7 أيام: هل الفرع بعت إيميل لجهة الإرسال وفريق التحكم بالمخزون ومدير المنطقة لمعرفة سبب التأخير؟", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "12.11-ب", "k": "68"}, {"sec": 11, "id": "12.12", "en": "Whether the store management is aware about store indebtedness, and it matching with stock control team sheet?", "ar": "هل إدارة الفرع على علم بمديونية الفرع (store indebtedness)، وهل مطابقة لشيت فريق التحكم بالمخزون؟", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "12.12", "k": "69"}, {"sec": 11, "id": "12.13", "en": "Whether action plan for stock control visit is sent or not?", "ar": "هل خطة العمل الخاصة بزيارة التحكم بالمخزون اتبعتت؟", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "12.13", "k": "70"}, {"sec": 11, "id": "12.16", "en": "Whether branch replenish done daily basis or not ?", "ar": "هل تعبئة/تزويد الفرع (replenish) بيتم يومياً؟", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "12.16", "k": "71"}, {"sec": 12, "id": "13.1", "en": "Whether used specific user (Odoo) is used from the same person?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "used specific user odoo is used from the same person", "_m": 72, "ar": "هل كل مستخدم محدد (Odoo أو Sahla) بيُستخدم من نفس الشخص؟", "extra": false, "sample": null, "did": "13.1", "k": "72"}, {"sec": 13, "id": "14.1", "en": "Whether all fire extinguishers (unexpired) are installed in the appropriate places in accordance with the store's layout?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "fire extinguishers are installed as per store layout", "_m": 73, "ar": "هل كل طفايات الحريق (غير منتهية الصلاحية) مركبة في الأماكن المناسبة حسب لاي أوت الفرع؟", "extra": false, "sample": null, "did": "14.1", "k": "73"}, {"sec": 13, "id": "14.2", "en": "Whether first aid list is updated and found in the kit and not found expired items or less than the minimum?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "first aid is updated", "_m": 74, "ar": "هل قائمة الإسعافات الأولية محدثة وموجودة في الشنطة، ولا توجد أصناف منتهية أو أقل من الحد الأدنى؟", "extra": false, "sample": null, "did": "14.2", "k": "74"}, {"sec": 13, "id": "14.3", "en": "Whether Sensomatic gate are operational & daily timely checks are carried out at the store?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "sensomatic gate are operational daily timely checks are carried out at the store", "_m": 75, "ar": "هل بوابات Sensomatic تعمل ويتم عمل فحوصات يومية في مواعيدها في الفرع؟", "extra": false, "sample": null, "did": "14.3", "k": "75"}, {"sec": 13, "id": "14.4", "en": "Whether CCTV cameras are in existent & working condition? (None of the camera should be non-functional for more than 7 days).\nWhether minimum 31 days backup (footage retention) is available for each camera?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "CCTV is working in a good condition", "_m": 76, "ar": "هل كاميرات المراقبة موجودة وتعمل؟ (مفيش كاميرا معطلة أكثر من 7 أيام). وهل يوجد تسجيل احتياطي 31 يوم على الأقل لكل كاميرا؟", "extra": false, "sample": null, "did": "14.4", "k": "76"}, {"sec": 13, "id": "14.5", "en": "Whether Back-store ailes are clear of obstructions and merchandise stacking must comply bare minimum distance from ceiling as per civil defence norms? (Wherever applicable)", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NI", "prev": "shopping bags in front of fire extinguishers", "_m": 77, "ar": "هل ممرات المخزن الخلفي خالية من العوائق، وتخزين البضاعة ملتزم بالمسافة الدنيا من السقف حسب اشتراطات الدفاع المدني؟ (حيثما ينطبق)", "extra": false, "sample": null, "did": "14.5", "k": "77"}, {"sec": 14, "id": "15.1", "en": "1- Whether the store assets is documented and approved from area manager?\n2- Whether Handover the store assets between store managers is documented and approved from area manager?", "w": 3, "wPend": false, "risk": "High", "prevRating": "NI", "prev": "store assets isn't approved from area manager", "_m": 78, "ar": "1- هل أصول الفرع موثقة ومعتمدة من مدير المنطقة؟\n2- هل تسليم أصول الفرع بين مديري الفرع موثق ومعتمد من مدير المنطقة؟", "extra": false, "sample": null, "did": "15.1", "k": "78"}, {"sec": 15, "id": "16.1", "en": "Whether merchandise is being cleared by staff from fitting room regularly? Whether cleanles to fitting room is done regularly? Whether the store keep stock in fitting room?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "fitting rooms are clear", "_m": 79, "ar": "هل الموظفين بيفضّوا غرف القياس من البضاعة بانتظام؟ وهل النظافة بتتم بانتظام؟ وهل الفرع بيخزن بضاعة في غرف القياس؟", "extra": false, "sample": null, "did": "16.1", "k": "79"}, {"sec": 16, "id": "17.1", "en": "whether staff inspection is done daily basis for all staff? \"Registered in log book\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "NI", "prev": "staff sign in in charge field", "_m": 80, "ar": "هل تفتيش الموظفين بيتم يومياً لكل الموظفين؟ (مسجل في الدفتر)", "extra": false, "sample": null, "did": "17.1", "k": "80"}, {"sec": 16, "id": "17.2", "en": "Whether all critical incidents are reported in system on same day? ( theft cases, customer issue, staff issue, security and safety incidents etc.)\"", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "critical incidents are reported in system on same day", "_m": 81, "ar": "هل كل الحوادث الحرجة بيتم الإبلاغ عنها في السيستم في نفس اليوم ببيانات صحيحة؟ (حالات السرقة، مشاكل العملاء، مشاكل الموظفين، حوادث الأمن والسلامة... إلخ)", "extra": false, "sample": null, "did": "17.2", "k": "81"}, {"sec": 16, "id": "17.3", "en": "whether rubbish inspection is done daily basis with staff attend? \"Registered in log book\"", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "done as per sop", "_m": 82, "ar": "هل تفتيش الزبالة بيتم يومياً بحضور الموظفين؟ (مسجل في الدفتر)", "extra": false, "sample": null, "did": "17.3", "k": "82"}, {"sec": 17, "id": "18.1", "en": "Whether upper management numbers is readily accessible/visible at the store?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "upper management is visible", "_m": 83, "ar": "هل أرقام الإدارة العليا متاحة/ظاهرة بسهولة في الفرع؟", "extra": false, "sample": null, "did": "18.1", "k": "83"}, {"sec": 17, "id": "18.2", "en": "Whether the LP department guidelines are accessible/visible at the store? Whether the LP department guidelines are announced to all 2S employees?", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "S", "prev": "asked nada magdy about Rubbish inspection and fitting rooms rules and she aware about LP guidelines \nasked hesham Hassan about Rubbish inspection and lost and found and he awear about LP guidelines", "_m": 85, "ar": "هل إرشادات إدارة الـ LP متاحة/ظاهرة في الفرع؟ وهل إرشادات إدارة الـ LP معلنة لكل موظفي 2S؟", "extra": false, "sample": null, "did": "18.2", "k": "84"}, {"sec": 17, "id": "18.1-ب", "en": "Whether the emergency numbers & is readily accessible/visible at the store?", "ar": "هل أرقام الطوارئ متاحة/ظاهرة بسهولة في الفرع؟", "w": 1, "wPend": true, "risk": null, "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "18.1-ب", "k": "85"}, {"sec": 18, "id": "19.2", "en": "Whether the number of items \"trading and non-trading\" that leave the store for repair, washing….etc. recorded and recorded again after return?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "use RGP as per sop", "_m": 87, "ar": "هل عدد القطع (التجارية وغير التجارية) الخارجة من الفرع للإصلاح أو الغسيل... إلخ مسجّل، وبيتسجل تاني عند رجوعها؟", "extra": false, "sample": null, "did": "19.2", "k": "86"}, {"sec": 18, "id": "19.1", "en": "Whether items damaged by customer is send to quality control via ticket? (Must raise the ticket at same day of receiving from the customer)", "ar": "هل القطع التالفة بسبب العميل بتتبعت لمراقبة الجودة عن طريق تذكرة؟ (لازم رفع التذكرة في نفس يوم الاستلام من العميل)", "w": 2, "wPend": false, "risk": "Moderate", "prevRating": "", "prev": "", "extra": true, "sample": null, "did": "19.1", "k": "87"}, {"sec": 19, "id": "20.4", "en": "For branches inside malls: Whether the necessary permits, be obtained from the mall management on a monthly basis.?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "done", "_m": 91, "ar": "للفروع داخل المولات: هل التصاريح اللازمة بتُؤخذ من إدارة المول شهرياً؟", "extra": false, "sample": null, "did": "20.4", "k": "88"}, {"sec": 19, "id": "20.1", "en": "Whether copies of the following valid licenses are available at the store (wherever applicable):-\n1) Trade License\n2) Commercial Register\n3) tax card\nIn absence of valid license at the store, proper communication/intimation.", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "tax card and commercial register is available", "_m": 88, "ar": "هل توجد صور من التراخيص السارية التالية في الفرع (حيثما ينطبق):\n1) الرخصة التجارية\n2) السجل التجاري\n3) البطاقة الضريبية\nوفي حالة عدم وجود ترخيص ساري في الفرع، هل تم التواصل/الإبلاغ بشكل صحيح؟", "extra": false, "sample": null, "did": "20.1", "k": "89"}, {"sec": 19, "id": "20.2", "en": "Whether any deduction notifications from the (government\\mall) is send to finance team imadeatly?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "NA", "prev": "haven't", "_m": 89, "ar": "هل أي إخطارات خصم من (الحكومة/المول) بتتبعت للقسم المختص فوراً؟", "extra": false, "sample": null, "did": "20.2", "k": "90"}, {"sec": 19, "id": "20.3", "en": "Whether the value added certificate is available and displayed on the cash counter in a manner befitting the company’s image?", "w": 1, "wPend": false, "risk": "Low", "prevRating": "S", "prev": "value certificate is visible", "_m": 90, "ar": "هل شهادة القيمة المضافة متاحة ومعروضة على الكاشير بشكل يليق بصورة الشركة؟ وهل أرقام الطوارئ ظاهرة في الفرع؟", "extra": false, "sample": null, "did": "20.3", "k": "91"}, {"sec": 20, "id": "21.1", "en": "Whether Register for \"lost and found\" items in the store is done serially in log?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "register for lost and found items in the store is done serially in log", "_m": 92, "ar": "هل سجل المفقودات في الفرع مكتوب بالتسلسل؟", "extra": false, "sample": null, "did": "21.1", "k": "92"}, {"sec": 20, "id": "21.2", "en": "Whether keep lost and found items under CCTV in specific place (High Value items like Gold coins, Mobiles, jewelry, etc.) are kept in the Safe custody?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "keep lost and found items under CCTV", "_m": 93, "ar": "هل المفقودات محفوظة تحت الكاميرات في مكان مخصص؟ والقطع الغالية (عملات ذهب، موبايلات، مجوهرات... إلخ) محفوظة في الخزنة؟", "extra": false, "sample": null, "did": "21.2", "k": "93"}, {"sec": 20, "id": "21.3", "en": "Whether send the \"lost and found\" items after the SOP period to head office or not?", "w": 3, "wPend": false, "risk": "High", "prevRating": "S", "prev": "send in time", "_m": 94, "ar": "هل المفقودات بتتبعت للمكتب الرئيسي بعد انتهاء مدة الـ SOP؟", "extra": false, "sample": null, "did": "21.3", "k": "94"}, {"sec": 21, "id": "22.1", "en": "Whether any additional issue noted, if yes, provide the content and heading of the issue and provide the indicate the Weightage and the Ratings", "w": 1, "wPend": true, "risk": null, "prevRating": "NA", "prev": "na", "_m": 95, "ar": "هل تم ملاحظة أي مشكلة إضافية؟ لو نعم، اكتب محتوى المشكلة وعنوانها وحدد الوزن والتقييم.", "extra": false, "sample": null, "did": "22.1", "k": "95"}]};
+DATA.items.forEach(it=>{it.k=String(it.k)});
+const CODE={y:"S",h:"NI",n:"UN",na:"NA"};
+const T = {
+ ar:{
+  ttl:"تدقيق زيارة الفرع", sub:"2S Visit Audit 2026",
+  hdrTitle:"بيانات الزيارة", hdrHint:"تُطبَع في التقرير",
+  f_branch:"الفرع", f_date:"تاريخ الزيارة", f_auditor:"المدقق", f_manager:"مدير الفرع", f_type:"نوع الزيارة", f_no:"رقم الزيارة",
+  f_rating:"تقييم الزيارة (Current Audit Rating)",
+  ty_self:"زيارة داخلية (self audit)", ty_area:"زيارة مدير المنطقة", ty_sud:"زيارة مفاجئة", ty_fol:"زيارة متابعة", ty_stock:"زيارة تحكم مخزون",
+  o_y:"مطابق", o_h:"نصف الدرجة", o_n:"غير مطابق", o_na:"لا ينطبق",
+  note:"الملاحظة (إلزامية عند UN و NI)…", noteOk:"ملاحظة / دليل…",
+  photo:"＋ صورة", enorig:"النص الإنجليزي الأصلي", prevT:"تعليق الزيارة السابقة",
+  w:"الوزن", risk_hi:"خطورة عالية", risk_md:"خطورة متوسطة", risk_lo:"خطورة منخفضة", risk_na:"الوزن مش محدد في الماستر",
+  pass:"ناجح", mid:"مقبول", fail:"غير ناجح", none:"—",
+  pg:n=>`${n} مجاب`, gaps:n=>`نواقص: ${n}`,
+  saved:n=>n?`محفوظ ${n}`:"—",
+  q_ph:"ابحث في البنود…", f_un:"غير مجاب فقط", f_bad:"NI / UN", f_hi:"عالي الخطورة", f_exp:"فتح كل الأقسام", f_cls:"قفل كل الأقسام",
+  f_ex:"إظهار البنود المخفية", f_exOff:"إخفاء البنود المخفية",
+  hist:"سجل الزيارات", histEmpty:"مفيش زيارات محفوظة لسه.", histOpen:"فتح", histDel:"حذف", histJson:"JSON",
+  export:"تصدير", expCsv:"CSV (إكسل)", expJson:"JSON (نسخة كاملة)", expHint:"CSV للإكسل، JSON نسخة كاملة بالصور.",
+  report:"تقرير الزيارة", print:"طباعة / PDF",
+  newV:"مسح الزيارة الحالية وبدء زيارة جديدة؟", newVok:"تم بدء زيارة جديدة", resumed:"تم استئناف زيارة غير مكتملة",
+  needNote:n=>`فيه ${n} بند محتاج ملاحظة قبل الطباعة.`, noAns:"لسه فيه بنود مش مجابة. تحب تكمل التقرير؟",
+  ansItems:"بنود مجابة", score:"الدرجة", earned:"المحصل", max:"إجمالي الوزن",
+  secScores:"نتيجة الأقسام", nonComp:"البنود غير المطابقة", none_non:"مفيش بنود غير مطابقة ✔",
+  samples:"جداول السامبل", generated:"تم إنشاء التقرير",
+  sigAud:"توقيع المدقق", sigMgr:"توقيع مدير الفرع",
+  cnt:{y:"S",h:"NI",n:"UN",na:"NA"},
+  sample_t:"جدول السامبل", sample_rule:"النتيجة بتتحسب من الصفوف: مفيش استثناءات = S (الوزن الكامل)، استثناء أو اتنين = NI (نصف الوزن)، ٣ أو أكثر = UN (صفر). الدرجة نفسها بتتحدد يدوي زي باقي البنود.",
+  useTable:n=>`استخدم نتيجة الجدول: ${n}`, appliedFromTable:"اتحسبت من جدول السامبل",
+  smp_rows:"صفوف", smp_applicable:"صفوف قابلة للتقييم", smp_exc:"استثناءات", smp_from:"من تاريخ", smp_to:"إلى تاريخ", smp_size:"حجم السامبل",
+  st_pass:"مطابق", st_fail:"غير مطابق", st_pend:"ناقص بيانات", st_na:"لا ينطبق", st_reason:"السبب",
+  clear:"مسح", close:"إغلاق", cancel:"إلغاء", ok:"تمام",
+  delConfirm:"حذف الزيارة نهائي؟", photoBig:"الصورة كبيرة — جرّب صورة أصغر.",
+  wEdit:"وزن البند", wSaved:"تم تحديث الوزن",
+  offline:"كل حاجة بتتحفظ على الجهاز. مفيش إنترنت ولا سيرفر ولا مفتاح.",
+  noMatch:"مفيش بنود مطابقة للفلتر.",
+  addItem:"+ إضافة بند للقسم", itemText:"نص البند", itemW:"الوزن", itemRisk:"الخطورة", added:"تمت إضافة البند",
+  hideItem:"إخفاء البند", showHidden:"إظهار البنود المخفية", hiddenN:n=>`${n} بند مخفي`, restore:"رجّع", restoreAll:"رجّع كل المخفي",
+  extraBadge:"من الماستر — مش في زيارتك الأخيرة",
+  ratingAuto:"تلقائي", ratingReset:"رجّع للتلقائي", ratingOver:"مكتوب يدوي",
+  rt_band:"التقييم: ٩٠٪ وأكثر Satisfactory · من ٨٠ لأقل من ٩٠ Needs Improvement · أقل من ٨٠ Non-satisfactory. تقدر تكتبه يدوي.",
+  customItem:"بند مضاف", del:"حذف",
+  noStore:"التخزين المحلي مقفول في المتصفح ده، فالزيارة مش هتتحفظ بعد قفل الصفحة. افتح الملف من لينك (GitHub Pages) أو من متصفح عادي.",
+  imp:"استيراد زيارة (JSON)", impOk:"تم استيراد الزيارة", impErr:"الملف مش زيارة صالحة"
+ },
+ en:{
+  ttl:"Branch Visit Audit", sub:"2S Visit Audit 2026",
+  hdrTitle:"Visit details", hdrHint:"Printed on the report",
+  f_branch:"Branch", f_date:"Visit date", f_auditor:"Auditor", f_manager:"Store manager", f_type:"Visit type", f_no:"Visit no.",
+  f_rating:"Current Audit Rating",
+  ty_self:"Self audit", ty_area:"Area manager visit", ty_sud:"Surprise visit", ty_fol:"Follow-up visit", ty_stock:"Stock control visit",
+  o_y:"Compliant", o_h:"Half credit", o_n:"Non-compliant", o_na:"N/A",
+  note:"Comment (required for UN and NI)…", noteOk:"Comment / evidence…",
+  photo:"＋ Photo", enorig:"Original English text", prevT:"Comment from the last visit",
+  w:"Weight", risk_hi:"High risk", risk_md:"Moderate risk", risk_lo:"Low risk", risk_na:"Weight not set in master",
+  pass:"Pass", mid:"Acceptable", fail:"Fail", none:"—",
+  pg:n=>`${n} answered`, gaps:n=>`Gaps: ${n}`,
+  saved:n=>n?`Saved ${n}`:"—",
+  q_ph:"Search items…", f_un:"Unanswered only", f_bad:"NI / UN", f_hi:"High risk only", f_exp:"Expand all", f_cls:"Collapse all",
+  f_ex:"Show hidden items", f_exOff:"Hide hidden items",
+  hist:"History", histEmpty:"No saved visits yet.", histOpen:"Open", histDel:"Delete", histJson:"JSON",
+  export:"Export", expCsv:"CSV (Excel)", expJson:"JSON (full copy)", expHint:"CSV for Excel, JSON as a full copy with photos.",
+  report:"Visit report", print:"Print / PDF",
+  newV:"Clear this visit and start a new one?", newVok:"New visit started", resumed:"Unfinished visit resumed",
+  needNote:n=>`${n} item(s) need a comment before printing.`, noAns:"Some items are still unanswered. Continue to the report?",
+  ansItems:"Items answered", score:"Score", earned:"Earned", max:"Total weight",
+  secScores:"Section scores", nonComp:"Non-compliant items", none_non:"No non-compliant items ✔",
+  samples:"Sample tables", generated:"Report generated",
+  sigAud:"Auditor signature", sigMgr:"Store manager signature",
+  cnt:{y:"S",h:"NI",n:"UN",na:"NA"},
+  sample_t:"Sample table", sample_rule:"The table result is computed from the rows: no exceptions = S (full weight), one or two = NI (half weight), three or more = UN (zero). The item rating itself stays manual, like every other item.",
+  useTable:n=>`Use the table result: ${n}`, appliedFromTable:"Computed from the sample table",
+  smp_rows:"Rows", smp_applicable:"Applicable rows", smp_exc:"Exceptions", smp_from:"From", smp_to:"To", smp_size:"Sample size",
+  st_pass:"Pass", st_fail:"Fail", st_pend:"Missing data", st_na:"N/A", st_reason:"Reason",
+  clear:"Clear", close:"Close", cancel:"Cancel", ok:"OK",
+  delConfirm:"Delete this visit permanently?", photoBig:"Photo too large — try a smaller one.",
+  wEdit:"Item weight", wSaved:"Weight updated",
+  offline:"Everything is saved on this device. No internet, no server, no keys.",
+  noMatch:"No items match the filter.",
+  addItem:"+ Add item to section", itemText:"Item text", itemW:"Weight", itemRisk:"Risk", added:"Item added",
+  hideItem:"Hide item", showHidden:"Show hidden items", hiddenN:n=>`${n} hidden item(s)`, restore:"Restore", restoreAll:"Restore all",
+  extraBadge:"From the master — not in your last visit",
+  ratingAuto:"auto", ratingReset:"Back to auto", ratingOver:"typed",
+  rt_band:"Rating: 90% and above Satisfactory · 80% up to 90% Needs Improvement · below 80% Non-satisfactory. You can type your own.",
+  customItem:"Added item", del:"Delete",
+  noStore:"Local storage is blocked in this browser, so the visit will not survive a reload. Open the file from a link (GitHub Pages) or a normal browser.",
+  imp:"Import a visit (JSON)", impOk:"Visit imported", impErr:"That file is not a valid visit"
+ }
+};
+/* storage that survives a blocked localStorage (e.g. opened as a local file) */
+const LS=(()=>{let ok=true;try{window.localStorage.setItem("__t","1");window.localStorage.removeItem("__t")}catch(e){ok=false}
+  const mem={};
+  return{ok,getItem:k=>{try{return ok?window.localStorage.getItem(k):(k in mem?mem[k]:null)}catch(e){return null}},
+   setItem:(k,v)=>{try{ok?window.localStorage.setItem(k,v):mem[k]=v}catch(e){mem[k]=v}},
+   removeItem:k=>{try{ok?window.localStorage.removeItem(k):delete mem[k]}catch(e){}}}})();
+const PASS=90, OK=80;
+const K_CUR="2s_audit_v3_current", K_W="2s_audit_v3_weights", K_L="2s_audit_v3_lang", K_T="2s_audit_v3_theme", K_OFF="2s_audit_v3_hidden";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang=LS.getItem(K_L)||"ar";
+const t=()=>T[lang];
+const W=JSON.parse(LS.getItem(K_W)||"{}");
+const OFF=JSON.parse(LS.getItem(K_OFF)||"{}");
+const uid=()=> (crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random().toString(36).slice(2,8));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const nowHM=()=>new Date().toTimeString().slice(0,5);
+const weightOf=it=> (it.custom? (it.w||1) : (W[it.k]!=null?W[it.k]:it.w));
+function allItems(){return DATA.items.filter(it=>!OFF[it.k]).concat(ST.custom||[])}
+
+/* ---------- storage ---------- */
+const IDB=(()=>{let dbp=null;const open=()=>{if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open("2s_audit_v3",1);
+  r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains("visits"))db.createObjectStore("visits",{keyPath:"id"});if(!db.objectStoreNames.contains("photos"))db.createObjectStore("photos",{keyPath:"id"});};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e)}});return dbp};
+ const tx=async(store,mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const tr=db.transaction(store,mode);const os=tr.objectStore(store);let out;try{out=fn(os)}catch(e){rej(e);return}tr.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);tr.onerror=()=>rej(tr.error);});};
+ return{
+  async put(store,val){try{await tx(store,"readwrite",os=>os.put(val));return true}catch(e){return false}},
+  async get(store,id){try{return await tx(store,"readonly",os=>os.get(id))}catch(e){return null}},
+  async all(store){try{return await tx(store,"readonly",os=>os.getAll())||[]}catch(e){return []}},
+  async del(store,id){try{await tx(store,"readwrite",os=>os.delete(id));return true}catch(e){return false}}
+ }})();
+let INLINE_PHOTOS=false;
+
+/* ---------- state ---------- */
+const sampleRows=n=>Array.from({length:n},()=>({na:false}));
+function newVisit(){
+  return {id:uid(),v:3,created:new Date().toISOString(),updated:new Date().toISOString(),
+    h:{branch:"",date:today(),auditor:"",manager:"",type:"self",no:"",rating:"",ratingAuto:true},
+    a:{},custom:[],
+    s:{"12.2":{from:"",to:"",size:20,rows:sampleRows(20)},"12.4":{from:"",to:"",size:20,rows:sampleRows(20)}}};
+}
+let ST=(()=>{try{const x=JSON.parse(LS.getItem(K_CUR)||"null");if(x&&x.a)return x}catch(e){}return newVisit()})();
+if(!ST.s)ST.s={"12.2":{from:"",to:"",size:20,rows:sampleRows(20)},"12.4":{from:"",to:"",size:20,rows:sampleRows(20)}};
+if(!ST.custom)ST.custom=[];
+if(ST.h.ratingAuto===undefined)ST.h.ratingAuto=true;
+const A=k=>ST.a[String(k)]||(ST.a[String(k)]={});
+let histT=null;
+function save(){ST.updated=new Date().toISOString();
+  LS.setItem(K_CUR,JSON.stringify(ST))
+  $("#saved").textContent=t().saved(nowHM());
+  clearTimeout(histT);histT=setTimeout(()=>IDB.put("visits",JSON.parse(JSON.stringify(ST))),1200);}
+
+/* ---------- scoring ---------- */
+function rowStatus(key,r){
+  if(r.na)return{state:"na"};
+  if(key==="12.2"){
+    if(!r.recv||!r.conf)return{state:"pending"};
+    const d=Math.round((new Date(r.conf)-new Date(r.recv))/864e5);
+    const okT=d>=0&&d<=2, okD=(r.disc===""||r.disc==null)?true:Number(r.disc)===0, okDoc=r.docs==="y";
+    if(okT&&okD&&okDoc)return{state:"pass",days:d};
+    const why=[];if(!okT)why.push(d<0?(lang==="ar"?"تاريخ التأكيد قبل الاستلام":"confirmed before received"):(d+" "+(lang==="ar"?"يوم":"days")));
+    if(!okD)why.push((lang==="ar"?"فرق ":"diff ")+r.disc);if(!okDoc)why.push(lang==="ar"?"المستندات ناقصة":"documents missing");
+    return{state:"fail",days:d,why:why.join(" · ")};
+  }
+  if(!r.created||!r.recv)return{state:"pending"};
+  const same=String(r.created).slice(0,10)===String(r.recv).slice(0,10);
+  const okD=(r.diff===""||r.diff==null)?true:Number(r.diff)===0;
+  if(same&&okD)return{state:"pass"};
+  const why=[];if(!same)why.push(lang==="ar"?"الـ car sheet مش في نفس يوم الوصول":"car sheet not the same day");
+  if(!okD)why.push((lang==="ar"?"فرق ":"diff ")+r.diff);
+  return{state:"fail",why:why.join(" · ")};
+}
+function sampleEval(key){
+  const tb=ST.s[key]; if(!tb)return{tot:0,bad:0,state:null};
+  let tot=0,bad=0;
+  tb.rows.forEach(r=>{const s=rowStatus(key,r);if(s.state==="na"||s.state==="pending")return;tot++;if(s.state==="fail")bad++});
+  if(!tot)return{tot:0,bad:0,state:null};
+  return{tot,bad,state:bad===0?"y":(bad/tot<=0.1?"h":"n")};
+}
+const eff=it=>(ST.a[it.k]||{}).v||null;
+function calc(){
+  const per=DATA.sections.map(()=>({e:0,m:0,ans:0,ok:0,half:0,bad:0,na:0,total:0}));
+  let e=0,m=0,ans=0;
+  allItems().forEach(it=>{
+    const r=per[it.sec], w=weightOf(it), v=eff(it);
+    r.total+=w;
+    if(!v)return;
+    ans++;r.ans++;
+    if(v==="na"){r.na++;return}
+    r.m+=w;m+=w;
+    const g=v==="y"?1:v==="h"?0.5:0;
+    r.e+=w*g;e+=w*g;
+    if(v==="y")r.ok++;else if(v==="h")r.half++;else r.bad++;
+  });
+  const f=o=>{o.pct=o.m?Math.round(o.e/o.m*1000)/10:null;return o};
+  per.forEach(f);
+  return{per,tot:f({e,m,ans})};
+}
+const cls=p=>p==null?"":(p>=PASS?"ok":p>=OK?"half":"bad");
+function rating(p){
+  if(p==null)return "";
+  return p>=90?"Satisfactory":p>=80?"Needs Improvement":"Non-satisfactory";
+}
+const lbl=p=>p==null?t().none:rating(p);
+function gaps(){return allItems().filter(it=>{const v=eff(it);if(v!=="n"&&v!=="h")return false;return !((ST.a[it.k]||{}).note||"").trim()})}
+
+/* ---------- rendering ---------- */
+const FIL={q:"",un:false,bad:false,hi:false,showHidden:false};
+function hdrHTML(){
+  const L=t(), p=calc().tot.pct;
+  const f=(k,lab,type,opts)=>`<div class="fld"><label for="h_${k}">${lab}</label>`+
+    (opts?`<select id="h_${k}" data-h="${k}">${opts.map(([v,s])=>`<option value="${v}" ${ST.h[k]===v?"selected":""}>${s}</option>`).join("")}</select>`
+        :`<input id="h_${k}" data-h="${k}" type="${type}" value="${esc(ST.h[k]||"")}" placeholder="${lab}">`)+`</div>`;
+  const rv=ST.h.ratingAuto?(rating(p)||""):ST.h.rating;
+  return `<div class="fld" style="grid-column:1/-1">
+     <label for="h_rating">${L.f_rating}</label>
+     <div style="display:flex;gap:6px;align-items:center">
+       <input id="h_rating" data-h="rating" value="${esc(rv)}" placeholder="${esc(rating(p)||"—")}" style="flex:1">
+       <button class="btn sm ${ST.h.ratingAuto?"p":""}" id="bRateAuto" title="${L.ratingReset}">${ST.h.ratingAuto?"↺ "+L.ratingAuto:L.ratingReset}</button>
+     </div><div class="hint" style="margin-top:4px">${L.rt_band}</div></div>`
+   + f("branch",L.f_branch,"text")+f("date",L.f_date,"date")+f("auditor",L.f_auditor,"text")
+   + f("manager",L.f_manager,"text")
+   + f("type",L.f_type,"text",[["self",L.ty_self],["area",L.ty_area],["sud",L.ty_sud],["fol",L.ty_fol],["stock",L.ty_stock]])
+   + f("no",L.f_no,"text");
+}
+function riskTag(it){
+  const L=t();
+  if(!it.risk)return `<span class="rtag md" title="${L.risk_na}">${L.risk_na}</span>`;
+  const c=it.risk==="High"?"hi":it.risk==="Moderate"?"md":"lo";
+  const n=it.risk==="High"?L.risk_hi:it.risk==="Moderate"?L.risk_md:L.risk_lo;
+  return `<span class="rtag ${c}">${n}</span>`;
+}
+const wTag=it=>`<span class="wtag" data-wedit="${it.k}" title="${t().wEdit}">${t().w}: ${weightOf(it)} ⚙</span>`;
+function matchF(it){
+  const v=eff(it);
+  if(FIL.un&&v)return false;
+  if(FIL.bad&&!(v==="n"||v==="h"))return false;
+  if(FIL.hi&&it.risk!=="High")return false;
+  if(!FIL.showHidden&&OFF[it.k])return false;
+  if(FIL.q){const q=FIL.q.toLowerCase();if(!((it.en||"")+" "+(it.ar||"")+" "+it.did+" "+(it.id||"")).toLowerCase().includes(q))return false}
+  return true;
+}
+function itemHTML(it){
+  const a=ST.a[it.k]||{}, v=eff(it), L=t(), need=v==="n"||v==="h";
+  const noteBad=need&&!(a.note||"").trim();
+  const txt=lang==="ar"?(it.ar||it.en):it.en;
+  const smp=it.sample?sampleEval(it.sample):null;
+  const sug=(it.sample&&!v&&smp&&smp.state)?`<div class="sug"><button class="btn sm" data-use="${it.k}">${L.useTable(smp.state==="y"?L.o_y+" "+CODE.y:smp.state==="h"?L.o_h+" "+CODE.h:L.o_n+" "+CODE.n)} · ${smp.bad}/${smp.tot}</button></div>`:"";
+  return `<div class="it ${v==="n"?"flagged":""} ${OFF[it.k]?"off":""}" data-k="${it.k}" id="it${it.k}">
+   <div class="qhead"><span class="qno">${esc(it.did||it.id)}</span>${wTag(it)}${riskTag(it)}
+     ${it.extra?`<span class="rtag md" title="${L.extraBadge}">${lang==="ar"?"ماستر":"master"}</span>`:""}
+     ${it.custom?`<span class="rtag lo">${L.customItem}</span>`:""}
+     <span class="sp"></span>
+     <button class="xbtn" data-hide="${it.k}" title="${it.custom?L.del:(OFF[it.k]?L.restore:L.hideItem)}">${OFF[it.k]?"↺":"✕"}</button></div>
+   <div class="qtext">${esc(txt)}</div>
+   ${lang==="ar"&&it.en?`<details class="enorig"><summary>${L.enorig}</summary><div>${esc(it.en)}</div></details>`:""}
+   ${it.prev?`<details class="enorig prevc"><summary>${L.prevT} · ${esc(it.prevRating||"")}</summary><div>${esc(it.prev)}</div></details>`:""}
+   <div class="opts" role="group">${["y","h","n","na"].map(x=>`<button class="opt" type="button" data-k="${it.k}" data-v="${x}" aria-pressed="${v===x}">${L["o_"+x]}<i>${CODE[x]}</i></button>`).join("")}</div>
+   ${sug}
+   <textarea class="note ${noteBad?"need":""}" data-note="${it.k}" dir="auto" rows="1" placeholder="${need?L.note:L.noteOk}">${esc(a.note||"")}</textarea>
+   <div class="ph"><label class="btn sm dz">${L.photo}<input type="file" accept="image/*" capture="environment" data-photo="${it.k}" hidden></label>
+     <span class="thumbs" id="th${it.k}"></span></div>
+   ${it.sample?sampleHTML(it.sample):""}
+  </div>`;
+}
+function sampleHTML(key){
+  const L=t(), tb=ST.s[key], is122=key==="12.2";
+  const cols=is122
+    ?[["transfer",lang==="ar"?"رقم التحويل":"Transfer no.","text"],["from",lang==="ar"?"من موقع":"From","text"],["to",lang==="ar"?"إلى موقع":"To","text"],["recv",lang==="ar"?"تاريخ الاستلام":"Received","date"],["conf",lang==="ar"?"تاريخ التأكيد":"Confirmed","date"],["plan",lang==="ar"?"الخطة":"Plan","number"],["got",lang==="ar"?"المستلم":"Received","number"],["disc",lang==="ar"?"الفرق":"Disc.","number"],["docs",lang==="ar"?"المستندات":"Docs","select"]]
+    :[["sheet",lang==="ar"?"رقم الـ car sheet":"Car sheet no.","text"],["created",lang==="ar"?"تاريخ الإنشاء":"Created","date"],["transfer",lang==="ar"?"رقم التحويل":"Transfer no.","text"],["recv",lang==="ar"?"تاريخ الاستلام":"Received","date"],["from",lang==="ar"?"من موقع":"From","text"],["to",lang==="ar"?"إلى موقع":"To","text"],["conf",lang==="ar"?"تاريخ التأكيد":"Confirmed","date"],["diff",lang==="ar"?"الفرق":"Diff","number"],["docs",lang==="ar"?"المستندات":"Docs","select"]];
+  const cell=(r,i,c)=>{const[f,label,type]=c,val=r[f]??"";
+    if(type==="select")return `<td data-l="${label}"><select data-s="${key}" data-i="${i}" data-f="${f}"><option value="" ${val===""?"selected":""}>—</option><option value="y" ${val==="y"?"selected":""}>${lang==="ar"?"مرفقة":"Yes"}</option><option value="n" ${val==="n"?"selected":""}>${lang==="ar"?"ناقصة":"No"}</option></select></td>`;
+    return `<td data-l="${label}"><input type="${type}" ${type==="number"?'step="any" min="0"':""} data-s="${key}" data-i="${i}" data-f="${f}" value="${esc(val)}"></td>`};
+  const rows=tb.rows.map((r,i)=>{const s=rowStatus(key,r);
+    return `<tr class="${s.state}" data-row="${key}-${i}"><td data-l="#" class="rn">${i+1}</td>${cols.map(c=>cell(r,i,c)).join("")}
+     <td data-l="${lang==="ar"?"لا ينطبق":"N/A"}"><input type="checkbox" data-s="${key}" data-i="${i}" data-f="na" ${r.na?"checked":""} style="width:auto"></td>
+     <td class="rres" data-l="${L.st_reason}" style="grid-column:1/-1">${s.state==="pass"?"✔":s.state==="fail"?"✕ "+esc(s.why||""):s.state==="pending"?"…":s.state==="na"?"—":""}</td></tr>`}).join("");
+  return `<div class="sample" id="smp_${key}">
+    <div class="sh" data-toggle="smp_${key}"><span>${L.sample_t} ${key}</span><span class="pill ghost" id="smpp_${key}">—</span><span class="cav">▾</span></div>
+    <div class="sb">
+      <div class="grid" style="margin-bottom:8px">
+        <div class="fld"><label>${L.smp_from}</label><input type="date" data-s="${key}" data-tb="from" value="${esc(tb.from||"")}"></div>
+        <div class="fld"><label>${L.smp_to}</label><input type="date" data-s="${key}" data-tb="to" value="${esc(tb.to||"")}"></div>
+        <div class="fld"><label>${L.smp_size}</label><input type="number" min="1" max="60" data-s="${key}" data-tb="size" value="${tb.size||20}"></div>
+      </div>
+      <div class="tblwrap"><table class="st"><thead><tr><th>#</th>${cols.map(c=>`<th>${c[1]}</th>`).join("")}<th>${lang==="ar"?"لا ينطبق":"N/A"}</th><th>${L.st_reason}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="sres" id="smpr_${key}"></div>
+      <div class="hint" style="margin-top:6px">${L.sample_rule}</div>
+    </div></div>`;
+}
+function renderRoot(){
+  const L=t(); let h="";
+  DATA.sections.forEach((s,si)=>{
+    const items=allItems().filter(it=>it.sec===si&&matchF(it));
+    if(!items.length)return;
+    const open=FIL.q||FIL.un||FIL.bad||FIL.hi||FIL.showHidden;
+    h+=`<details class="sec" data-sec="${si}" ${open?"open":si===0?"open":""}>
+      <summary><span class="snum">${si+1}</span><span>${esc(lang==="ar"?s.ar:s.en)}</span><span class="pill ghost" id="secp${si}">—</span><span class="cav">▾</span></summary>
+      <div class="secbody">${items.map(itemHTML).join("")}
+        <div style="padding:10px 4px 2px"><button class="btn sm dz" data-add="${si}">${L.addItem}</button></div>
+      </div></details>`;
+  });
+  $("#root").innerHTML=h||`<div class="card empty">${L.noMatch}</div>`;
+  $$(".sample").forEach(el=>{if(el.querySelector("tr.fail"))el.classList.add("open")});
+  hydratePhotos(); refreshScores();
+}
+function refreshScores(){
+  const {per,tot}=calc(), L=t(), p=tot.pct;
+  $("#pct").textContent=p==null?"—":p+"%";
+  $("#pg").innerHTML=`<bdi>${tot.e.toFixed(1)} / ${tot.m}</bdi> · <bdi>${tot.ans}/${allItems().length}</bdi> ${L.ansItems}`;
+  const b=$("#bar");b.style.width=(p||0)+"%";b.style.background=p==null?"var(--mu)":(p>=PASS?"var(--g)":p>=OK?"var(--y)":"var(--r)");
+  const st=$("#st");st.className="pill "+(cls(p)||"ghost");st.textContent=lbl(p);
+  const g=gaps().length, ge=$("#gaps");ge.className="pill "+(g?"bad":"ok");ge.textContent=L.gaps(g);
+  const ri=$("#h_rating");if(ri&&ST.h.ratingAuto)ri.value=rating(p)||"";
+  per.forEach((r,i)=>{const el=$("#secp"+i);if(!el)return;el.className="pill "+(cls(r.pct)||"ghost");el.textContent=r.pct==null?"—":r.pct+"%"});
+  allItems().forEach(it=>{const el=document.getElementById("it"+it.k);if(!el)return;const v=eff(it),a=ST.a[it.k]||{};
+    el.classList.toggle("flagged",v==="n");
+    const need=v==="n"||v==="h";
+    el.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(v===x.dataset.v)));
+    const nt=el.querySelector(".note");if(nt){nt.classList.toggle("need",need&&!(a.note||"").trim());
+      const ph=need?L.note:L.noteOk;if(nt.placeholder!==ph)nt.placeholder=ph}
+    const sg=el.querySelector("[data-use]");
+    if(sg){const s=sampleEval(it.sample);sg.parentElement.style.display=(v||!s||!s.state)?"none":"";}
+    if(it.sample){const s=sampleEval(it.sample),pe=document.getElementById("smpp_"+it.sample);
+      if(pe){pe.className="pill "+(s.state?cls(s.state==="y"?100:s.state==="h"?50:0):"ghost");pe.textContent=s.state?`${s.bad}/${s.tot}`:"—"}
+      const pr=document.getElementById("smpr_"+it.sample);
+      if(pr)pr.innerHTML=`${L.smp_applicable}: <b>${s.tot}</b> · ${L.smp_exc}: <b>${s.bad}</b> · ${s.state?(s.state==="y"?L.o_y+" "+CODE.y:s.state==="h"?L.o_h+" "+CODE.h:L.o_n+" "+CODE.n):L.none}`}
+  });
+}
+
+/* ---------- photos ---------- */
+const pkey=(k,id)=>ST.id+"|"+k+"|"+id;
+async function compress(file){
+  const bmp=await createImageBitmap(file);
+  const max=1400,s=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",.72));
+}
+const toDataURL=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+async function addPhoto(k,file){
+  try{
+    const blob=await compress(file);
+    if(blob.size>2.6e6){toast(t().photoBig);return}
+    const a=A(k);a.photos=a.photos||[];
+    const p={id:uid(),ts:new Date().toISOString()},data=await toDataURL(blob);
+    if(!INLINE_PHOTOS){const ok=await IDB.put("photos",{id:pkey(k,p.id),data,ts:p.ts});if(!ok)INLINE_PHOTOS=true}
+    if(INLINE_PHOTOS)p.data=data;
+    a.photos.push(p);save();hydrateItemPhotos(k);
+  }catch(e){toast(t().photoBig)}
+}
+async function delPhoto(k,id){const a=A(k);a.photos=(a.photos||[]).filter(p=>p.id!==id);await IDB.del("photos",pkey(k,id));save();hydrateItemPhotos(k)}
+async function photoData(k,p){if(p.data)return p.data;const r=await IDB.get("photos",pkey(k,p.id));return(r&&r.data)||""}
+async function hydrateItemPhotos(k){
+  const box=document.getElementById("th"+k);if(!box)return;
+  const ph=(ST.a[k]&&ST.a[k].photos)||[];
+  box.innerHTML=ph.map(p=>`<span class="thumb" data-p="${k}:${p.id}"><img alt=""><b data-del="${k}:${p.id}">×</b></span>`).join("");
+  for(const p of ph){const d=await photoData(k,p);const img=box.querySelector(`[data-p="${k}:${p.id}"] img`);if(img&&d)img.src=d}
+}
+const hydratePhotos=()=>allItems().forEach(it=>{if(((ST.a[it.k]||{}).photos||[]).length)hydrateItemPhotos(it.k)});
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+  const o=e.target.closest(".opt");
+  if(o){const k=o.dataset.k,a=A(k),v=o.dataset.v;a.v=a.v===v?null:v;if(a.v)a.manual=true;save();refreshScores();return}
+  const use=e.target.closest("[data-use]");
+  if(use){const k=use.dataset.use,it=allItems().find(x=>x.k===k),s=sampleEval(it.sample),a=A(k);
+    a.v=s.state;
+    if(!(a.note||"").trim())a.note=`${t().appliedFromTable}: ${s.bad}/${s.tot}`;
+    save();refreshScores();return}
+  const hd=e.target.closest("[data-hide]");
+  if(hd){const k=hd.dataset.hide,it=allItems().find(x=>x.k===k);
+    if(it&&it.custom){ST.custom=ST.custom.filter(x=>x.k!==k);delete ST.a[k];save();renderRoot();return}
+    if(OFF[k]){delete OFF[k]}
+    else{if(!confirm(`${t().hideItem} ${it?(it.did||it.id):k}?`))return;OFF[k]=true}
+    LS.setItem(K_OFF,JSON.stringify(OFF));save();renderRoot();return}
+  const ad=e.target.closest("[data-add]");
+  if(ad){const sec=+ad.dataset.add;
+    const txt=prompt(t().itemText);if(!txt||!txt.trim())return;
+    const w=prompt(t().itemW,"1");const rk=prompt(t().itemRisk+" (High / Moderate / Low)","High");
+    const n=(ST.custom.length||0)+1, k="c"+n;
+    ST.custom.push({k,sec,id:"C"+n,did:"C"+n,en:txt.trim(),ar:txt.trim(),w:Number(w)||1,
+      risk:["High","Moderate","Low"].includes((rk||"").trim())?rk.trim():null,custom:true});
+    save();renderRoot();toast(t().added);return}
+  const we=e.target.closest("[data-wedit]");
+  if(we){const k=we.dataset.wedit,it=allItems().find(x=>x.k===k);
+    const n=prompt(t().wEdit,String(weightOf(it)));
+    if(n!=null&&n.trim()!==""&&!isNaN(Number(n))){
+      if(it&&it.custom)it.w=Number(n);else{W[k]=Number(n);LS.setItem(K_W,JSON.stringify(W))}
+      save();renderRoot();toast(t().wSaved)}return}
+  const dl=e.target.closest("[data-del]");
+  if(dl){const[k,id]=dl.dataset.del.split(":");delPhoto(k,id);return}
+  const tg=e.target.closest("[data-toggle]");
+  if(tg){document.getElementById(tg.dataset.toggle).classList.toggle("open");return}
+  if(e.target.closest("#bRateAuto")){ST.h.ratingAuto=!ST.h.ratingAuto;if(ST.h.ratingAuto)ST.h.rating="";save();$("#hd").innerHTML=hdrHTML();refreshScores();return}
+  const cl=e.target.closest("[data-close]");
+  if(cl){document.getElementById(cl.dataset.close).close();return}
+});
+document.addEventListener("input",e=>{
+  const x=e.target;
+  if(x.dataset.note!=null){A(x.dataset.note).note=x.value;save();refreshScores();return}
+  if(x.dataset.h){ST.h[x.dataset.h]=x.value;if(x.dataset.h==="rating")ST.h.ratingAuto=false;save();return}
+  if(x.dataset.s){
+    const key=x.dataset.s,tb=ST.s[key];
+    if(x.dataset.tb){tb[x.dataset.tb]=x.value;if(x.dataset.tb==="size"){resizeSample(key);return}save();return}
+    const i=+x.dataset.i,f=x.dataset.f,row=tb.rows[i];
+    if(f==="na")row.na=x.checked;else row[f]=x.value;
+    save();paintRow(key,i);
+  }
+});
+document.addEventListener("change",async e=>{
+  const x=e.target;
+  if(x.dataset.photo!=null&&x.files&&x.files[0]){await addPhoto(x.dataset.photo,x.files[0]);x.value="";return}
+  if(x.dataset.s&&x.dataset.f){const key=x.dataset.s,i=+x.dataset.i,f=x.dataset.f;
+    if(f==="na")ST.s[key].rows[i].na=x.checked;else ST.s[key].rows[i][f]=x.value;save();paintRow(key,i);return}
+  if(x.dataset.h){ST.h[x.dataset.h]=x.value;if(x.dataset.h==="rating")ST.h.ratingAuto=false;save()}
+});
+function paintRow(key,i){
+  const tb=ST.s[key],r=tb.rows[i],s=rowStatus(key,r);
+  const tr=document.querySelector(`tr[data-row="${key}-${i}"]`);
+  if(tr){tr.className=s.state;const c=tr.querySelector(".rres");
+    if(c)c.textContent=s.state==="pass"?"✔":s.state==="fail"?"✕ "+(s.why||""):s.state==="pending"?"…":s.state==="na"?"—":""}
+  refreshScores();
+}
+function resizeSample(key){
+  const tb=ST.s[key],n=Math.max(1,Math.min(60,parseInt(tb.size)||20));
+  while(tb.rows.length<n)tb.rows.push({na:false});
+  if(tb.rows.length>n)tb.rows.length=n;
+  save();renderRoot();
+}
+$("#bLang").onclick=()=>{lang=lang==="ar"?"en":"ar";LS.setItem(K_L,lang);renderAll()};
+$("#bTheme").onclick=()=>{const d=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=d;LS.setItem(K_T,d);$("#bTheme").textContent=d==="dark"?"☀":"☾"};
+$("#bNew").onclick=()=>{if(confirm(t().newV)){ST=newVisit();save();renderAll();toast(t().newVok);window.scrollTo(0,0)}};
+$("#fUn").onclick=e=>{FIL.un=!FIL.un;e.target.classList.toggle("on",FIL.un);renderRoot()};
+$("#fBad").onclick=e=>{FIL.bad=!FIL.bad;e.target.classList.toggle("on",FIL.bad);renderRoot()};
+$("#fHi").onclick=e=>{FIL.hi=!FIL.hi;e.target.classList.toggle("on",FIL.hi);renderRoot()};
+$("#fEx").onclick=e=>{FIL.showHidden=!FIL.showHidden;e.target.classList.toggle("on",FIL.showHidden);e.target.textContent=FIL.showHidden?t().f_exOff:t().f_ex;renderRoot()};
+$("#fExp").onclick=e=>{const open=[...$$("details.sec")].some(d=>!d.open);$$("details.sec").forEach(d=>d.open=open);e.target.classList.toggle("on",open);e.target.textContent=open?t().f_cls:t().f_exp};
+$("#q").oninput=e=>{FIL.q=e.target.value.trim();renderRoot()};
+$("#bHist").onclick=openHist;
+$("#bExport").onclick=()=>{$("#dlgExpT").textContent=t().export;
+  $("#expBody").innerHTML=`<p class="hint">${t().expHint}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button class="btn p" id="x1">${t().expCsv}</button><button class="btn" id="x2">${t().expJson}</button></div>
+    <div style="margin-top:14px;border-top:1px solid var(--bd);padding-top:12px">
+    <label class="btn sm dz">${t().imp}<input type="file" accept=".json,application/json" id="impFile" hidden></label></div>`;
+  $("#x1").onclick=exportCSV;$("#x2").onclick=exportJSON;
+  $("#impFile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+    try{const v=JSON.parse(await f.text());if(!v||typeof v!=="object"||!v.a)throw 0;
+      if(!v.s)v.s={"12.2":{from:"",to:"",size:20,rows:sampleRows(20)},"12.4":{from:"",to:"",size:20,rows:sampleRows(20)}};
+      if(!v.custom)v.custom=[];if(!v.h)v.h={};if(v.h.ratingAuto===undefined)v.h.ratingAuto=true;if(!v.id)v.id=uid();
+      ST=v;save();$("#dlgExp").close();renderAll();toast(t().impOk);
+    }catch(err){toast(t().impErr)}};
+  $("#dlgExp").showModal()};
+$("#bReport").onclick=()=>openReport();
+$("#bPrint").onclick=async()=>{$("#report").innerHTML=await buildReport();await fillReportPhotos();await waitImages($("#report"));setTimeout(()=>window.print(),60)};
+
+/* ---------- history ---------- */
+async function openHist(){
+  const L=t(),list=(await IDB.all("visits")).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
+  $("#dlgHistT").textContent=L.hist;
+  $("#histList").innerHTML=list.length?list.map(v=>{
+    const cur=ST;let sc=null;try{ST=v;if(!ST.s)ST.s={};if(!ST.custom)ST.custom=[];sc=calc().tot.pct}catch(e){}ST=cur;
+    return `<div class="hrow"><div><b>${esc((v.h&&v.h.branch)||"—")}</b> <span class="hm">· ${esc((v.h&&v.h.date)||"")} · ${sc==null?"—":sc+"%"} · ${esc(rating(sc))} · ${Object.keys(v.a||{}).length} ${L.ansItems}</span></div>
+      <div style="display:flex;gap:6px"><button class="btn sm p" data-open="${v.id}">${L.histOpen}</button><button class="btn sm" data-j="${v.id}">${L.histJson}</button><button class="btn sm" data-delv="${v.id}">${L.histDel}</button></div></div>`}).join(""):`<div class="empty">${L.histEmpty}</div>`;
+  $$("[data-open]").forEach(b=>b.onclick=async()=>{const v=await IDB.get("visits",b.dataset.open);
+    if(v){if(!v.s)v.s={};if(!v.custom)v.custom=[];ST=v;save();$("#dlgHist").close();renderAll()}});
+  $$("[data-delv]").forEach(b=>b.onclick=async()=>{if(confirm(L.delConfirm)){await IDB.del("visits",b.dataset.delv);openHist()}});
+  $$("[data-j]").forEach(b=>b.onclick=async()=>{const v=await IDB.get("visits",b.dataset.j);if(v)download(fname(v)+".json",JSON.stringify(v,null,1),"application/json")});
+  $("#dlgHist").showModal();
+}
+/* ---------- export ---------- */
+const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+const fname=(v=ST)=>`2S_audit_${((v.h&&v.h.branch)||"branch").replace(/\s+/g,"-")}_${(v.h&&v.h.date)||today()}`;
+function download(name,txt,mime){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportCSV(){
+  const rows=[["Section","No","Item (EN)","Item (AR)","Weight","Risk","Rating","Score earned","Comment","Photos","Source"]];
+  allItems().forEach(it=>{const a=ST.a[it.k]||{},v=eff(it),w=weightOf(it);
+    rows.push([DATA.sections[it.sec].en,it.did||it.id,it.en,it.ar,w,it.risk||"",v?CODE[v]:"",v==="na"?"":(v==="y"?w:v==="h"?w/2:0),a.note||"",(a.photos||[]).length,
+      it.custom?"custom":it.extra?"master-extra":"visit"])});
+  rows.push([]);
+  ["12.2","12.4"].forEach(key=>{const tb=ST.s[key],is122=key==="12.2";
+    rows.push([`SAMPLE ${key}`]);
+    rows.push(["#",is122?"Transfer no.":"Car sheet no.","Created","Transfer no.","Received","From","To","Confirmed","Diff/Disc","Documents","N/A","Result","Reason"]);
+    tb.rows.forEach((r,i)=>{const s=rowStatus(key,r);
+      rows.push([i+1,is122?r.transfer||"":r.sheet||"",r.created||"",r.transfer||"",r.recv||"",r.from||"",r.to||"",r.conf||"",(is122?r.disc:r.diff)??"",r.docs||"",r.na?"yes":"",s.state,s.why||""])});
+    rows.push([])});
+  download(fname()+".csv","\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+  $("#dlgExp").close();
+}
+async function exportJSON(){
+  const out=JSON.parse(JSON.stringify(ST));
+  out.score=calc().tot;out.ratingLabel=ST.h.ratingAuto?rating(out.score.pct):ST.h.rating;out.exported=new Date().toISOString();
+  out.hiddenItems=Object.keys(OFF);out.weights=Object.fromEntries(allItems().map(it=>[it.did||it.id,weightOf(it)]));
+  for(const k in out.a){const ph=out.a[k].photos||[];for(const p of ph){if(!p.data){const d=await photoData(k,p);if(d)p.data=d}}}
+  download(fname()+".json",JSON.stringify(out,null,1),"application/json");
+  $("#dlgExp").close();
+}
+
+/* ---------- report ---------- */
+async function buildReport(){
+  const L=t(),{per,tot}=calc(),p=tot.pct,ar=lang==="ar";
+  const typ={self:L.ty_self,area:L.ty_area,sud:L.ty_sud,fol:L.ty_fol,stock:L.ty_stock}[ST.h.type]||ST.h.type||"—";
+  const cnt=allItems().reduce((o,it)=>{const v=eff(it);if(v)o[v]++;return o},{y:0,h:0,n:0,na:0});
+  const rt=ST.h.ratingAuto?rating(p):ST.h.rating;
+  const meta=[[L.f_branch,ST.h.branch],[L.f_date,ST.h.date],[L.f_auditor,ST.h.auditor],[L.f_manager,ST.h.manager],[L.f_type,typ],[L.f_no,ST.h.no]];
+  let h=`<div class="rp">
+   <h1>2S ${ar?"تقرير زيارة تدقيق الفرع":"Branch Visit Audit Report"}</h1>
+   <table class="meta">${meta.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b||"—")}</td></tr>`).join("")}
+     <tr><td>${L.generated}</td><td>${new Date().toLocaleString(ar?"ar-EG":"en-GB")}</td></tr></table>
+   <div class="big"><b>${p==null?"—":p+"%"}</b>
+     <div><div style="font-weight:700;font-size:15px">${esc(rt||L.none)}</div>
+     <div style="font-size:12px">${L.score}: <bdi>${tot.e.toFixed(1)} / ${tot.m}</bdi> · ${L.ansItems}: <bdi>${tot.ans}/${allItems().length}</bdi></div></div>
+     <div style="margin-inline-start:auto;font-size:12px;text-align:end">
+       S: ${cnt.y} · NI: ${cnt.h}<br>UN: ${cnt.n} · NA: ${cnt.na}</div></div>`;
+  const g=gaps();
+  if(g.length)h+=`<div style="border:1px solid #b91c1c;background:#fee2e2;color:#7f1d1d;border-radius:8px;padding:6px 10px;font-size:12px;margin:6px 0">${esc(L.needNote(g.length))}</div>`;
+  h+=`<h3>${L.secScores}</h3><div class="scwrap"><table class="sc"><tr><th>#</th><th>${ar?"القسم":"Section"}</th><th>${L.ansItems}</th><th>${L.earned}</th><th>${L.max}</th><th>%</th><th>${ar?"الحالة":"Status"}</th></tr>`;
+  per.forEach((r,i)=>{if(!r.total)return;
+    h+=`<tr><td>${i+1}</td><td>${esc(ar?DATA.sections[i].ar:DATA.sections[i].en)}</td><td>${r.ans}/${allItems().filter(x=>x.sec===i).length}</td><td>${r.e.toFixed(1)}</td><td>${r.m}</td><td><b>${r.pct==null?"—":r.pct+"%"}</b></td><td>${lbl(r.pct)}</td></tr>`});
+  h+=`</table></div>`;
+  const bad=allItems().filter(it=>{const v=eff(it);return v==="n"||v==="h"});
+  h+=`<h3>${L.nonComp} (${bad.length})</h3>`;
+  if(!bad.length)h+=`<div style="font-size:12px">${L.none_non}</div>`;
+  bad.forEach(it=>{const a=ST.a[it.k]||{},v=eff(it),w=weightOf(it);
+    h+=`<div class="nc"><div class="t">${esc(it.did||it.id)} — ${CODE[v]} (${v==="h"?L.o_h:L.o_n}) — ${L.w} ${w}${it.risk?` — ${it.risk}`:""}</div>
+      <div>${esc(ar?(it.ar||it.en):it.en)}</div>
+      ${(a.note||"").trim()?`<div class="n">${esc(a.note)}</div>`:""}
+      <div class="phx" data-k="${it.k}"></div></div>`});
+  h+=`<h3>${L.samples}</h3>`;
+  ["12.2","12.4"].forEach(key=>{const tb=ST.s[key],s=sampleEval(key);
+    const fails=tb.rows.map((r,i)=>({r,i,s:rowStatus(key,r)})).filter(x=>x.s.state==="fail");
+    h+=`<div class="nc"><div class="t">${L.sample_t} ${key} — ${s.state?(s.state==="y"?L.o_y+" "+CODE.y:s.state==="h"?L.o_h+" "+CODE.h:L.o_n+" "+CODE.n):L.none}</div>
+      <div style="font-size:12px">${L.smp_from}: ${esc(tb.from||"—")} · ${L.smp_to}: ${esc(tb.to||"—")} · ${L.smp_applicable}: ${s.tot} · ${L.smp_exc}: ${s.bad}</div>
+      ${fails.length?`<div class="n">${fails.map(f=>`#${f.i+1} ${esc(key==="12.2"?(f.r.transfer||""):(f.r.sheet||""))} ${esc(f.s.why||"")}`).join("<br>")}</div>`:""}</div>`});
+  const hidden=DATA.items.filter(it=>OFF[it.k]).length;
+  if(hidden)h+=`<div style="font-size:11px;color:#666;margin-top:8px">${esc(t().hiddenN(hidden))}</div>`;
+  h+=`<div class="sig"><div>${L.sigAud}</div><div>${L.sigMgr}</div></div>
+   <div class="foot">2S Visit Audit 2026 · ${esc(ST.id)}</div></div>`;
+  return h;
+}
+async function fillPhotos(root){
+  for(const it of allItems()){const a=ST.a[it.k]||{};if(!(a.photos||[]).length)continue;
+    const el=root.querySelector(`.phx[data-k="${it.k}"]`);if(!el)continue;
+    let im="";for(const ph of a.photos){const d=await photoData(it.k,ph);if(d)im+=`<img src="${d}" alt="">`}el.innerHTML=im}
+}
+async function openReport(){
+  const {tot}=calc();
+  if(tot.ans<allItems().length&&!confirm(t().noAns))return;
+  const g=gaps();
+  if(g.length&&!confirm(t().needNote(g.length)))return;
+  $("#dlgRepT").textContent=t().report;
+  $("#repBody").innerHTML=await buildReport();
+  await fillPhotos($("#repBody"));
+  await waitImages($("#repBody"));
+  $("#dlgRep").showModal();
+}
+async function fillReportPhotos(){await fillPhotos($("#report"))}
+function waitImages(root){return Promise.all([...root.querySelectorAll("img")].map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,2000)})))}
+
+/* ---------- render all / init ---------- */
+function renderAll(){
+  const L=t();
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("#ttl").textContent=L.ttl;$("#sub").textContent=L.sub;
+  $("#bLang").textContent=lang==="ar"?"English":"عربي";
+  $("#bTheme").textContent=document.documentElement.dataset.theme==="dark"?"☀":"☾";
+  $("#bHist").textContent=L.hist;$("#bExport").textContent=L.export;$("#bReport").textContent=L.report;
+  $("#bNew").textContent=lang==="ar"?"جديد":"New";
+  $("#hdrTitle").textContent=L.hdrTitle;$("#hdrHint").textContent=L.hdrHint;
+  $("#q").placeholder=L.q_ph;
+  $("#fUn").textContent=L.f_un;$("#fBad").textContent=L.f_bad;$("#fHi").textContent=L.f_hi;
+  $("#fEx").textContent=FIL.showHidden?L.f_exOff:L.f_ex;
+  const anyClosed=[...$$("details.sec")].some(d=>!d.open);
+  $("#fExp").textContent=anyClosed?L.f_exp:L.f_cls;
+  $("#footNote").textContent=L.offline;
+  $("#dlgHistT").textContent=L.hist;$("#dlgExpT").textContent=L.export;$("#dlgRepT").textContent=L.report;
+  $("#bPrint").textContent=L.print;
+  $("#hd").innerHTML=hdrHTML();
+  renderRoot();
+}
+function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.x);toast.x=setTimeout(()=>e.style.display="none",2600)}
+document.documentElement.dataset.theme=LS.getItem(K_T)||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+renderAll();
+$("#saved").textContent=t().saved(new Date(ST.updated||Date.now()).toTimeString().slice(0,5));
+if(Object.keys(ST.a||{}).length||ST.h.branch||ST.h.auditor){setTimeout(()=>toast(t().resumed),400);IDB.put("visits",JSON.parse(JSON.stringify(ST)))}
+window.addEventListener("beforeunload",()=>{LS.setItem(K_CUR,JSON.stringify(ST))});
+if(!LS.ok)setTimeout(()=>toast(t().noStore),900);
+
+</script>
+</body>
+</html>
